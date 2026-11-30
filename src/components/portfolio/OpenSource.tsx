@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { portfolio } from "@/data/portfolio";
 
@@ -8,17 +9,25 @@ export function OpenSource() {
 
   const togglePR = (href: string) => {
     setOpenPRs((current) =>
-      current.includes(href) ? current.filter((item) => item !== href) : [...current, href],
+      current.includes(href)
+        ? current.filter((item) => item !== href)
+        : [...current, href],
     );
   };
 
   return (
-    <section id="open-source" className="site-section" style={{ paddingTop: 0 }}>
+    <section
+      id="open-source"
+      className="site-section"
+      style={{ paddingTop: 0 }}
+    >
       <div className="section-inner">
         <h2 className="section-title">{portfolio.copy.openSource.title}</h2>
-        <p className="section-subtitle">{portfolio.copy.openSource.subtitle}</p>
+        <p className="section-subtitle">
+          {portfolio.copy.openSource.subtitle}
+        </p>
 
-        {portfolio.openSource.length > 0 ? (
+        {portfolio.openSource.length > 0 && (
           <div className="open-source-list">
             {portfolio.openSource.map((pr) => {
               const isOpen = openPRs.includes(pr.href);
@@ -42,7 +51,9 @@ export function OpenSource() {
                           : portfolio.copy.openSource.expandDetailsLabel
                       }
                     >
-                      <span aria-hidden="true">{isOpen ? "⌃" : "⌄"}</span>
+                      <span aria-hidden="true">
+                        {isOpen ? "⌃" : "⌄"}
+                      </span>
                     </button>
                   </div>
 
@@ -73,13 +84,17 @@ export function OpenSource() {
               );
             })}
           </div>
-        ) : (
-          <p className="section-note">
-            <a href={portfolio.githubUrl} target="_blank" rel="noopener noreferrer">
-              {portfolio.copy.openSource.viewAllLabel}
-            </a>
-          </p>
         )}
+
+        <p className="section-note">
+          <a
+            href={portfolio.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {portfolio.copy.openSource.viewAllLabel}
+          </a>
+        </p>
       </div>
     </section>
   );

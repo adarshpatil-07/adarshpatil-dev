@@ -473,7 +473,7 @@ export const portfolio: PortfolioData = {
     openSource: {
       title: "Open source",
       subtitle: "Contributions to open-source software and projects.",
-      viewAllLabel: "View all on GitHub (@adarshpatil-07)",
+      viewAllLabel: "View all on GitHub",
       viewPullRequestLabel: "View pull request",
       expandDetailsLabel: "Expand details",
       collapseDetailsLabel: "Collapse details",
