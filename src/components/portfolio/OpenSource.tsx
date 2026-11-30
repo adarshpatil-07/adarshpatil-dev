@@ -29,7 +29,7 @@ export function OpenSource() {
           </article>
         ) : null}
         {portfolio.articles.length === 0 ? (
-          <p className="section-note">Articles: notes and essays are coming soon.</p>
+          <p className="section-note">View all on Github </p>
         ) : null}
       </div>
     </section>
