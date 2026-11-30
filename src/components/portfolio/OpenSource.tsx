@@ -8,15 +8,23 @@ export function OpenSource() {
 
   const togglePR = (href: string) => {
     setOpenPRs((current) =>
-      current.includes(href) ? current.filter((item) => item !== href) : [...current, href],
+      current.includes(href)
+        ? current.filter((item) => item !== href)
+        : [...current, href],
     );
   };
 
   return (
-    <section id="open-source" className="site-section" style={{ paddingTop: 0 }}>
+    <section
+      id="open-source"
+      className="site-section"
+      style={{ paddingTop: 0 }}
+    >
       <div className="section-inner">
         <h2 className="section-title">Open source</h2>
-        <p className="section-subtitle">Contributions to open-source software and projects.</p>
+        <p className="section-subtitle">
+          Contributions to open-source software and projects.
+        </p>
 
         {portfolio.openSource.length > 0 ? (
           <div className="open-source-list">
@@ -36,9 +44,13 @@ export function OpenSource() {
                       className="open-source-toggle"
                       onClick={() => togglePR(pr.href)}
                       aria-expanded={isOpen}
-                      aria-label={isOpen ? "Collapse details" : "Expand details"}
+                      aria-label={
+                        isOpen ? "Collapse details" : "Expand details"
+                      }
                     >
-                      <span aria-hidden="true">{isOpen ? "⌃" : "⌄"}</span>
+                      <span aria-hidden="true">
+                        {isOpen ? "⌃" : "⌄"}
+                      </span>
                     </button>
                   </div>
 
@@ -70,7 +82,15 @@ export function OpenSource() {
             })}
           </div>
         ) : (
-          <p className="section-note">No open-source contributions yet.</p>
+          <p className="section-note">
+            <a
+              href="https://github.com/adarshpatil-07"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View all on GitHub
+            </a>
+          </p>
         )}
       </div>
     </section>
