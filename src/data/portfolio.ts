@@ -40,6 +40,7 @@ export interface TimelineItem {
 export interface OpenSourceContribution {
   title: string;
   repoName: string;
+  mergeStatus: string;
   description: string;
   contribution: string;
   technologies: string[];
@@ -249,6 +250,7 @@ export const portfolio: PortfolioData = {
     {
       title: "First Open Source Contribution",
       repoName: "Understand-Anything",
+      mergeStatus: "Merged",
       description:
         "Contributed to Understand-Anything, a project with 93.3k GitHub stars and 8k forks, by adding VS Code and GitHub Copilot installation instructions",
       contribution:
@@ -260,6 +262,7 @@ export const portfolio: PortfolioData = {
     {
       title: "Merged PR in KanaDojo",
       repoName: "kana-dojo",
+      mergeStatus: "Merged",
       description:
         "Contributed to KanaDojo, an open-source Japanese learning platform built with Next.js, by adding new Japanese language content",
       contribution:
