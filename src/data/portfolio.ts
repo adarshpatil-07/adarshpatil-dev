@@ -52,6 +52,15 @@ export interface OpenSourceContribution {
   isDemo: boolean;
 }
 
+export interface BlogPost {
+  title: string;
+  platform: string;
+  description: string;
+  date: string;
+  tags: string[];
+  href: string;
+}
+
 export interface Article {
   title: string;
   description: string;
@@ -106,6 +115,9 @@ export interface PortfolioCopy {
     viewPullRequestLabel: string;
     expandDetailsLabel: string;
     collapseDetailsLabel: string;
+  };
+  blogs: {
+    title: string;
   };
   projectCard: {
     imageAltSuffix: string;
@@ -181,6 +193,7 @@ export interface PortfolioData {
   skills: SkillGroup[];
   projects: Project[];
   openSource: OpenSourceContribution[];
+  blogs: BlogPost[];
   articles: Article[];
   timeline: TimelineItem[];
   copy: PortfolioCopy;
@@ -399,6 +412,18 @@ export const portfolio: PortfolioData = {
     },
   ],
 
+  blogs: [
+    {
+      title: "4 Easy GitHub Achievements You Can Earn as a Beginner",
+      platform: "Medium",
+      description:
+        "A beginner-friendly guide to earning Quickdraw, Pull Shark, YOLO and Pair Extraordinaire on GitHub, plus my own open source experience.",
+      date: "Nov 2026",
+      tags: ["GitHub", "Open Source", "Beginner"],
+      href: "https://adarshpatil07.medium.com/4-easy-github-achievements-you-can-earn-as-a-beginner-6dfe7cd5b91b?sharedUserId=adarshpatil07",
+    },
+  ],
+
   articles: [],
 
   timeline: [
@@ -477,6 +502,9 @@ export const portfolio: PortfolioData = {
       viewPullRequestLabel: "View pull request",
       expandDetailsLabel: "Expand details",
       collapseDetailsLabel: "Collapse details",
+    },
+    blogs: {
+      title: "Blogs",
     },
     projectCard: {
       imageAltSuffix: "interface preview",

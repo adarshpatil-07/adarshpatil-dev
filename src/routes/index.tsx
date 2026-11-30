@@ -4,6 +4,7 @@ import { Contact } from "@/components/portfolio/Contact";
 import { Header } from "@/components/portfolio/Header";
 import { Hero } from "@/components/portfolio/Hero";
 import { OpenSource } from "@/components/portfolio/OpenSource";
+import { Blogs } from "@/components/portfolio/blogs";
 import { Projects } from "@/components/portfolio/Projects";
 import { Skills } from "@/components/portfolio/Skills";
 import { Timeline } from "@/components/portfolio/Timeline";
@@ -42,6 +43,7 @@ function Index() {
         <Skills />
         <Projects />
         <OpenSource />
+        <Blogs />
         <Timeline />
         <Contact />
       </main>
