@@ -257,6 +257,17 @@ export const portfolio: PortfolioData = {
       href: "https://github.com/Egonex-AI/Understand-Anything/pull/756",
       isDemo: false,
     },
+    {
+      title: "Merged PR in KanaDojo",
+      repoName: "kana-dojo",
+      description:
+        "Contributed to KanaDojo, an open-source Japanese learning platform built with Next.js, by adding new Japanese language content",
+      contribution:
+        "PR #34256: Added a Japanese fact about ganban (願番) and a Kansai dialect entry (〜へん) to the project's JSON content. Merged into main.",
+      technologies: ["Git", "GitHub", "JSON", "Open Source"],
+      href: "https://github.com/lingdojo/kana-dojo/pull/34256",
+      isDemo: false,
+    },
   ],
 
   articles: [],
