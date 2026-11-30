@@ -8,23 +8,15 @@ export function OpenSource() {
 
   const togglePR = (href: string) => {
     setOpenPRs((current) =>
-      current.includes(href)
-        ? current.filter((item) => item !== href)
-        : [...current, href],
+      current.includes(href) ? current.filter((item) => item !== href) : [...current, href],
     );
   };
 
   return (
-    <section
-      id="open-source"
-      className="site-section"
-      style={{ paddingTop: 0 }}
-    >
+    <section id="open-source" className="site-section" style={{ paddingTop: 0 }}>
       <div className="section-inner">
-        <h2 className="section-title">Open source</h2>
-        <p className="section-subtitle">
-          Contributions to open-source software and projects.
-        </p>
+        <h2 className="section-title">{portfolio.copy.openSource.title}</h2>
+        <p className="section-subtitle">{portfolio.copy.openSource.subtitle}</p>
 
         {portfolio.openSource.length > 0 ? (
           <div className="open-source-list">
@@ -45,12 +37,12 @@ export function OpenSource() {
                       onClick={() => togglePR(pr.href)}
                       aria-expanded={isOpen}
                       aria-label={
-                        isOpen ? "Collapse details" : "Expand details"
+                        isOpen
+                          ? portfolio.copy.openSource.collapseDetailsLabel
+                          : portfolio.copy.openSource.expandDetailsLabel
                       }
                     >
-                      <span aria-hidden="true">
-                        {isOpen ? "⌃" : "⌄"}
-                      </span>
+                      <span aria-hidden="true">{isOpen ? "⌃" : "⌄"}</span>
                     </button>
                   </div>
 
@@ -75,7 +67,7 @@ export function OpenSource() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    View pull request
+                    {portfolio.copy.openSource.viewPullRequestLabel}
                   </a>
                 </article>
               );
@@ -83,12 +75,8 @@ export function OpenSource() {
           </div>
         ) : (
           <p className="section-note">
-            <a
-              href="https://github.com/adarshpatil-07"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View all on GitHub
+            <a href={portfolio.githubUrl} target="_blank" rel="noopener noreferrer">
+              {portfolio.copy.openSource.viewAllLabel}
             </a>
           </p>
         )}

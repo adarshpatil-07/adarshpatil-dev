@@ -1,11 +1,11 @@
-import type { Project } from "@/data/portfolio";
+import { portfolio, type Project } from "@/data/portfolio";
 
 export function CompactProjectCard({ project }: { project: Project }) {
   return (
     <article className="full-project-card">
       <img
         src={project.image}
-        alt={`${project.title} interface preview`}
+        alt={`${project.title} ${portfolio.copy.projectCard.imageAltSuffix}`}
         width={1200}
         height={760}
         loading="lazy"
@@ -21,12 +21,12 @@ export function CompactProjectCard({ project }: { project: Project }) {
         <div className="full-project-links">
           {project.href ? (
             <a href={project.href} target="_blank" rel="noopener">
-              View project
+              {portfolio.copy.projectCard.viewProjectLabel}
             </a>
           ) : null}
           {project.sourceHref ? (
             <a href={project.sourceHref} target="_blank" rel="noopener">
-              Source
+              {portfolio.copy.projectCard.sourceLabel}
             </a>
           ) : null}
         </div>

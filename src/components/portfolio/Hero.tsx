@@ -1,38 +1,28 @@
 import { Link } from "@tanstack/react-router";
-import { getSocial, portfolio } from "@/data/portfolio";
-import heroBanner from "@/assets/AOT wallpaper.gif";
+import { portfolio } from "@/data/portfolio";
 import { SnowCanvas } from "./SnowCanvas";
 
-const github = getSocial("github");
-const linkedin = getSocial("linkedin");
-const twitter = getSocial("twitter");
-const heroSocials = [github, linkedin, twitter].filter(Boolean);
+const heroSocials = portfolio.socials.filter((social) => social.type !== "email");
 
 export function Hero() {
   return (
-    <section id="top" className="hero" aria-label="Introduction">
-      <img className="hero-bg" alt="" src={heroBanner} />
+    <section id="top" className="hero" aria-label={portfolio.copy.hero.sectionLabel}>
+      <img className="hero-bg" alt="" src={portfolio.heroBackground} />
       <SnowCanvas />
       <div className="hero-wrap">
         <div>
           <p className="hero-badge anim-fade">
             <i aria-hidden="true" />
-            Available for internships &amp; freelance work
+            {portfolio.hero.availability}
           </p>
           <h1>
-            <span className="hero-line">
-              <span>I build websites</span>
-            </span>
-            <span className="hero-line">
-              <span>&amp; explore AI through</span>
-            </span>
-            <span className="hero-line">
-              <span>practical projects.</span>
-            </span>
+            {portfolio.hero.headline.map((line) => (
+              <span className="hero-line" key={line}>
+                <span>{line}</span>
+              </span>
+            ))}
           </h1>
-          <p className="hero-role anim-fade">
-            CSE Undergrad | Full-Stack Developer | AI/ML Enthusiast
-          </p>
+          <p className="hero-role anim-fade">{portfolio.role}</p>
           <div className="hero-buttons anim-fade">
             <a
               className="site-button site-button-light"
@@ -40,13 +30,13 @@ export function Hero() {
               target="_blank"
               rel="noopener"
             >
-              Resume
+              {portfolio.copy.hero.resumeLabel}
             </a>
             <a className="site-button site-button-outline" href="#open-source">
-              Open source
+              {portfolio.copy.hero.openSourceLabel}
             </a>
             <Link className="site-button site-button-red" to="/contact">
-              Get in touch
+              {portfolio.copy.hero.contactLabel}
             </Link>
           </div>
           <p className="hero-socials anim-fade">
@@ -59,7 +49,7 @@ export function Hero() {
                   target="_blank"
                   rel="noopener"
                 >
-                  {social.type === "twitter" ? "X" : social.label}
+                  {social.label}
                 </a>
               ) : null,
             )}
@@ -68,7 +58,7 @@ export function Hero() {
         <div className="hero-photo">
           <img
             src={portfolio.profileImage}
-            alt="Adarsh Patil profile photo"
+            alt={portfolio.copy.hero.profileImageAlt}
             width={320}
             height={400}
             fetchPriority="high"

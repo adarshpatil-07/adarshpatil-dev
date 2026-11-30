@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { recordVisit, type VisitCountResult } from "@/lib/visitor-count";
+import { portfolio } from "@/data/portfolio";
 
 export function VisitorCount() {
   const [result, setResult] = useState<VisitCountResult | null>(null);
@@ -26,11 +27,15 @@ export function VisitorCount() {
     };
   }, []);
 
-  const label = result?.ok ? result.count.toLocaleString() : result ? "Unavailable" : "Loading…";
+  const countLabel = result?.ok
+    ? result.count.toLocaleString()
+    : result
+      ? portfolio.copy.visitors.unavailableLabel
+      : portfolio.copy.visitors.loadingLabel;
 
   return (
     <p aria-live="polite">
-      Visitors: {label}
+      {portfolio.copy.visitors.label}: {countLabel}
       {result && !result.ok ? ` — ${result.message}` : null}
     </p>
   );

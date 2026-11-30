@@ -4,7 +4,7 @@ export function Articles() {
   if (!portfolio.articles.length) return null;
 
   return (
-    <div className="contact-inline-feature" aria-label="Articles">
+    <div className="contact-inline-feature" aria-label={portfolio.copy.articlesLabel}>
       {portfolio.articles.map((article) => (
         <p key={article.title}>
           {article.href ? (

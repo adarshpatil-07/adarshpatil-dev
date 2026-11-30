@@ -2,13 +2,6 @@ import { useState, type MouseEvent } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { portfolio } from "@/data/portfolio";
 
-const links = [
-  { label: "Projects", id: "projects" },
-  { label: "Experience", id: "experience" },
-  { label: "Open source", id: "open-source" },
-  { label: "Contact", id: "contact" },
-];
-
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({
@@ -44,14 +37,14 @@ export function Header() {
         aria-controls="site-navigation"
         onClick={() => setOpen((value) => !value)}
       >
-        Menu
+        {portfolio.copy.header.menuButton}
       </button>
       <nav
         className={`site-nav${open ? " is-open" : ""}`}
         id="site-navigation"
-        aria-label="Main navigation"
+        aria-label={portfolio.copy.header.navigationLabel}
       >
-        {links.map(({ label, id }) => (
+        {portfolio.copy.header.links.map(({ label, id }) => (
           <a key={id} href={pathname === "/" ? `#${id}` : `/#${id}`} onClick={handleNavigation}>
             {label}
           </a>

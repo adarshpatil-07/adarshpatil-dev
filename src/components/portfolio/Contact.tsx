@@ -31,25 +31,25 @@ export function Contact() {
   return (
     <section id="contact" className="site-section contact-section">
       <div className="section-inner">
-        <h2 className="section-title">Get in touch</h2>
-        <p className="section-subtitle">Have an internship, project, or question? Send a note.</p>
+        <h2 className="section-title">{portfolio.copy.contact.title}</h2>
+        <p className="section-subtitle">{portfolio.copy.contact.subtitle}</p>
         <a className="contact-mail" href={`mailto:${portfolio.email}`}>
           {portfolio.email}
         </a>
-        <p>Replies usually within 24 to 48 hours.</p>
+        <p>{portfolio.copy.contact.responseTime}</p>
         <div className="contact-buttons">
           <button className="site-button site-button-outline" type="button" onClick={copyEmail}>
-            {copied ? "Copied" : "Copy email"}
+            {copied ? portfolio.copy.contact.copiedLabel : portfolio.copy.contact.copyEmailLabel}
           </button>
           <a className="site-button site-button-red" href="/contact">
-            Get in Touch
+            {portfolio.copy.contact.contactButtonLabel}
           </a>
         </div>
         <ul className="contact-socials">
           {profileSocials.map((social) => (
             <li key={social.type}>
               <a className="ul" href={social.href} target="_blank" rel="noopener">
-                {social.type === "twitter" ? "X" : social.label}
+                {social.label}
               </a>
             </li>
           ))}
@@ -96,37 +96,52 @@ export function ContactForm() {
   }
 
   function getStatusMessage() {
-    if (status === "success") return "Message sent successfully - thank you!";
-    if (status === "sending") return "Sending message...";
+    if (status === "success") return portfolio.copy.contact.form.successMessage;
+    if (status === "sending") return portfolio.copy.contact.form.sendingMessage;
     if (isKeyEmpty) {
-      return "Add your Web3Forms key in the portfolio data file to enable sending.";
+      return portfolio.copy.contact.form.missingKeyMessage;
     }
     if (status === "error") {
-      return "Failed to send message. Please try again or email directly.";
+      return portfolio.copy.contact.form.errorMessage;
     }
-    return "I'll reply as soon as possible.";
+    return portfolio.copy.contact.form.idleMessage;
   }
 
   return (
     <section className="route-shell">
       <div className="route-contact-form">
-        <h1>Send me a message</h1>
-        <p>Fill in the details below and I&apos;ll get back to you.</p>
+        <h1>{portfolio.copy.contact.form.title}</h1>
+        <p>{portfolio.copy.contact.form.introduction}</p>
         <form onSubmit={handleSubmit}>
           <input type="hidden" name="access_key" value={portfolio.web3FormsAccessKey} />
-          <input type="hidden" name="subject" value="New portfolio message" />
+          <input type="hidden" name="subject" value={portfolio.copy.contact.form.subject} />
           <div className="form-names">
-            <input name="name" placeholder="Your name" aria-label="Your name" required />
+            <input
+              name="name"
+              placeholder={portfolio.copy.contact.form.namePlaceholder}
+              aria-label={portfolio.copy.contact.form.nameLabel}
+              required
+            />
             <input
               type="email"
               name="email"
-              placeholder="Email address"
-              aria-label="Email address"
+              placeholder={portfolio.copy.contact.form.emailPlaceholder}
+              aria-label={portfolio.copy.contact.form.emailLabel}
               required
             />
           </div>
-          <input name="subject_line" placeholder="Subject" aria-label="Message subject" required />
-          <textarea name="message" placeholder="Your message..." aria-label="Message" required />
+          <input
+            name="subject_line"
+            placeholder={portfolio.copy.contact.form.subjectPlaceholder}
+            aria-label={portfolio.copy.contact.form.subjectLabel}
+            required
+          />
+          <textarea
+            name="message"
+            placeholder={portfolio.copy.contact.form.messagePlaceholder}
+            aria-label={portfolio.copy.contact.form.messageLabel}
+            required
+          />
           <div className="form-submit-row">
             <p className="form-status" role="status">
               {getStatusMessage()}
@@ -136,7 +151,7 @@ export function ContactForm() {
               type="submit"
               disabled={status === "sending"}
             >
-              Send message
+              {portfolio.copy.contact.form.submitLabel}
             </button>
           </div>
         </form>

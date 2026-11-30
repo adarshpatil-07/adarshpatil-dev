@@ -6,11 +6,12 @@ import AbsoluteCinema from "@/assets/AbsoluteCinema.png";
 import miyukiImage from "@/assets/miyuki.png";
 import profileImage from "@/assets/profile1.jpeg";
 import resume from "@/assets/resume.pdf";
+import heroBackground from "@/assets/AOT wallpaper.gif";
 
 export interface SocialLink {
   label: string;
   href: string;
-  type: "email" | "github" | "linkedin" | "twitter" ;
+  type: "email" | "github" | "linkedin" | "twitter";
 }
 
 export interface SkillGroup {
@@ -26,13 +27,16 @@ export interface Project {
   categories: string[];
   href?: string;
   sourceHref?: string;
+  featuredOrder?: number;
+  width?: "w7" | "w5" | "w12";
+  featuredStack?: string;
 }
 
 export interface TimelineItem {
   title: string;
   organization: string;
   location: string;
-  period: string;
+  period?: string;
   type: "Experience" | "Education";
   description: string;
 }
@@ -57,6 +61,96 @@ export interface Article {
   isDemo: boolean;
 }
 
+export interface PortfolioCopy {
+  header: {
+    menuButton: string;
+    navigationLabel: string;
+    links: { label: string; id: string }[];
+  };
+  hero: {
+    resumeLabel: string;
+    openSourceLabel: string;
+    contactLabel: string;
+    sectionLabel: string;
+    profileImageAlt: string;
+  };
+  about: {
+    title: string;
+    interestsLabel: string;
+  };
+  timeline: {
+    title: string;
+    subtitle: string;
+  };
+  skills: {
+    title: string;
+    subtitle: string;
+    githubActivityLabel: string;
+    githubStatsAlt: string;
+  };
+  projects: {
+    title: string;
+    titleJapanese: string;
+    subtitle: string;
+    filterLabel: string;
+    filters: { value: string; label: string }[];
+    imageAltSuffix: string;
+    viewProjectLabel: string;
+    sourceLabel: string;
+    allProjectsLabel: string;
+  };
+  openSource: {
+    title: string;
+    subtitle: string;
+    viewAllLabel: string;
+    viewPullRequestLabel: string;
+    expandDetailsLabel: string;
+    collapseDetailsLabel: string;
+  };
+  projectCard: {
+    imageAltSuffix: string;
+    viewProjectLabel: string;
+    sourceLabel: string;
+  };
+  contact: {
+    title: string;
+    subtitle: string;
+    responseTime: string;
+    copyEmailLabel: string;
+    copiedLabel: string;
+    contactButtonLabel: string;
+    form: {
+      title: string;
+      introduction: string;
+      subject: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      subjectLabel: string;
+      subjectPlaceholder: string;
+      messageLabel: string;
+      messagePlaceholder: string;
+      submitLabel: string;
+      successMessage: string;
+      sendingMessage: string;
+      missingKeyMessage: string;
+      errorMessage: string;
+      idleMessage: string;
+    };
+  };
+  footer: {
+    rightsReserved: string;
+    signOff: string;
+  };
+  articlesLabel: string;
+  visitors: {
+    label: string;
+    loadingLabel: string;
+    unavailableLabel: string;
+  };
+}
+
 export interface PortfolioData {
   siteUrl: string;
   githubUsername: string;
@@ -69,15 +163,19 @@ export interface PortfolioData {
   email: string;
   resumeHref: string;
   profileImage: string;
+  heroBackground: string;
+  githubStatsUrl: string;
+  githubStatsImageUrl: string;
   hero: {
     eyebrow: string;
     availability: string;
-    headline: string;
+    headline: string[];
   };
   about: {
     lead: string;
     paragraphs: string[];
     interests: string[];
+    details: { title: string; description: string }[];
   };
   socials: SocialLink[];
   skills: SkillGroup[];
@@ -85,6 +183,7 @@ export interface PortfolioData {
   openSource: OpenSourceContribution[];
   articles: Article[];
   timeline: TimelineItem[];
+  copy: PortfolioCopy;
   web3FormsAccessKey: string;
 }
 
@@ -100,11 +199,14 @@ export const portfolio: PortfolioData = {
   email: "adarshpatil.tech07@gmail.com",
   resumeHref: resume,
   profileImage,
+  heroBackground,
+  githubStatsUrl: "https://gitshine.com/stats/adarshpatil-07",
+  githubStatsImageUrl: "https://gitshine.com/card/adarshpatil-07?theme=dracula",
 
   hero: {
     eyebrow: "CSE Undergrad | Full-Stack Developer | AI/ML Enthusiast",
     availability: "Available for Internships & Freelance Work",
-    headline: "I build websites & explore AI through practical projects.",
+    headline: ["I build websites", "& explore AI through", "practical projects."],
   },
 
   about: {
@@ -114,11 +216,20 @@ export const portfolio: PortfolioData = {
       "Beyond coding, I enjoy reading philosophy and literature, writing about technology and ideas, and playing chess. I also document what I learn and contribute to open source. Currently seeking internship opportunities to gain practical experience and grow as a developer.",
     ],
     interests: [
-      "Full-Stack Development",
+      "Full-stack development",
       "Computer architecture",
       "AI & machine learning",
-      "Python & Libraries",
-      "Open Source",
+      "Python & libraries",
+      "Open source",
+    ],
+    details: [
+      { title: "How I work", description: "From first idea to deployed product." },
+      { title: "Also into", description: "AI agents and open source." },
+      {
+        title: "Off screen",
+        description: "Philosophy, literature, chess, and writing about tech and ideas.",
+      },
+      { title: "Looking for", description: "An internship to gain practical experience." },
     ],
   },
 
@@ -151,7 +262,7 @@ export const portfolio: PortfolioData = {
       skills: ["Python", "TypeScript", "JavaScript", "SQL", "C/C++"],
     },
     {
-      title: "Full Stack",
+      title: "Full stack",
       skills: [
         "React",
         "TanStack",
@@ -192,6 +303,9 @@ export const portfolio: PortfolioData = {
       categories: ["Full Stack"],
       href: "https://adarshpatil.runs-on.dev/",
       sourceHref: "https://github.com/adarshpatil-07/adarshpatil-dev",
+      featuredOrder: 6,
+      width: "w12",
+      featuredStack: "TypeScript, React 19, Tailwind CSS, Vite",
     },
     {
       title: "TensorFlow Computer Vision",
@@ -201,6 +315,8 @@ export const portfolio: PortfolioData = {
       tags: ["Python", "TensorFlow", "Keras", "NumPy", "Machine Learning"],
       categories: ["AI / ML"],
       sourceHref: "https://github.com/adarshpatil-07/tensorflow-computer-vision",
+      featuredOrder: 5,
+      featuredStack: "Python, TensorFlow, Keras, NumPy",
     },
     {
       title: "RAG Document Q&A Chatbot",
@@ -212,6 +328,8 @@ export const portfolio: PortfolioData = {
       href: "https://adarsh-rag-chatbot.streamlit.app/",
       sourceHref:
         "https://github.com/adarshpatil-07/Datheon_Python_Generative_AI_LangChain_Internship",
+      featuredOrder: 3,
+      featuredStack: "Python, LangChain, Gemini, ChromaDB, Streamlit",
     },
     {
       title: "AbsoluteCinema - Movie Discovery Platform",
@@ -222,6 +340,9 @@ export const portfolio: PortfolioData = {
       categories: ["Full Stack"],
       href: "https://absolute-cinema-coral.vercel.app/",
       sourceHref: "https://github.com/adarshpatil-07/absolute-cinema",
+      featuredOrder: 1,
+      width: "w7",
+      featuredStack: "React, TypeScript, Python, FastAPI, PostgreSQL",
     },
     {
       title: "Miyuki (美雪)",
@@ -232,6 +353,9 @@ export const portfolio: PortfolioData = {
       categories: ["Creative Frontend"],
       href: "https://miyuki-one.vercel.app/",
       sourceHref: "https://github.com/adarshpatil-07/miyuki",
+      featuredOrder: 2,
+      width: "w5",
+      featuredStack: "React, TypeScript, Vite, CSS, HTML Canvas",
     },
     {
       title: "Philosopher AI",
@@ -243,6 +367,8 @@ export const portfolio: PortfolioData = {
       href: "https://github.com/adarshpatil-07/philosopher-ai",
       sourceHref:
         "https://github.com/adarshpatil-07/philosopher-ai",
+      featuredOrder: 4,
+      featuredStack: "Python, FastAPI, ChromaDB, Gemini, React",
     },
   ],
 
@@ -277,6 +403,14 @@ export const portfolio: PortfolioData = {
 
   timeline: [
     {
+      title: "Independent Projects & Research",
+      organization: "CSE Undergrad | Full-Stack Developer | AI/ML Enthusiast",
+      location: "Nagpur, Maharashtra, India",
+      type: "Experience",
+      description:
+        "Building full-stack applications and AI-powered solutions, with a focus on practical engineering and problem-solving.",
+    },
+    {
       title: "B.Tech in Computer Engineering",
       organization: "Suryodaya College of Engineering & Technology",
       location: "Nagpur, Maharashtra, India",
@@ -286,6 +420,107 @@ export const portfolio: PortfolioData = {
         "Studying core computer engineering subjects, including DSA, operating systems, databases, computer networks, and software development.",
     },
   ],
+
+  copy: {
+    header: {
+      menuButton: "Menu",
+      navigationLabel: "Main navigation",
+      links: [
+        { label: "Projects", id: "projects" },
+        { label: "Experience", id: "experience" },
+        { label: "Open source", id: "open-source" },
+        { label: "Contact", id: "contact" },
+      ],
+    },
+    hero: {
+      resumeLabel: "Resume",
+      openSourceLabel: "Open source",
+      contactLabel: "Get in touch",
+      sectionLabel: "Introduction",
+      profileImageAlt: "Adarsh Patil profile photo",
+    },
+    about: {
+      title: "About",
+      interestsLabel: "Exploring now",
+    },
+    timeline: {
+      title: "Experience & education",
+      subtitle: "Academic background and practical engineering timeline.",
+    },
+    skills: {
+      title: "Skills",
+      subtitle: "A practical toolkit across hardware & software.",
+      githubActivityLabel: "GitHub activity",
+      githubStatsAlt: "Adarsh's GitHub stats",
+    },
+    projects: {
+      title: "Selected projects",
+      titleJapanese: "作品",
+      subtitle: "From curious ideas to working solutions.",
+      filterLabel: "Filter projects",
+      filters: [
+        { value: "all", label: "All" },
+        { value: "AI / ML", label: "AI / ML" },
+        { value: "Creative Frontend", label: "Creative Frontend" },
+        { value: "Full Stack", label: "Full Stack" },
+        { value: "Generative AI", label: "Generative AI" },
+      ],
+      imageAltSuffix: "preview",
+      viewProjectLabel: "View project",
+      sourceLabel: "Source",
+      allProjectsLabel: "View all projects",
+    },
+    openSource: {
+      title: "Open source",
+      subtitle: "Contributions to open-source software and projects.",
+      viewAllLabel: "View all on GitHub",
+      viewPullRequestLabel: "View pull request",
+      expandDetailsLabel: "Expand details",
+      collapseDetailsLabel: "Collapse details",
+    },
+    projectCard: {
+      imageAltSuffix: "interface preview",
+      viewProjectLabel: "View project",
+      sourceLabel: "Source",
+    },
+    contact: {
+      title: "Get in touch",
+      subtitle: "Have an internship, project, or question? Send a note.",
+      responseTime: "Replies usually within 24 to 48 hours.",
+      copyEmailLabel: "Copy email",
+      copiedLabel: "Copied",
+      contactButtonLabel: "Get in Touch",
+      form: {
+        title: "Send me a message",
+        introduction: "Fill in the details below and I'll get back to you.",
+        subject: "New portfolio message",
+        nameLabel: "Your name",
+        namePlaceholder: "Your name",
+        emailLabel: "Email address",
+        emailPlaceholder: "Email address",
+        subjectLabel: "Message subject",
+        subjectPlaceholder: "Subject",
+        messageLabel: "Message",
+        messagePlaceholder: "Your message...",
+        submitLabel: "Send message",
+        successMessage: "Message sent successfully - thank you!",
+        sendingMessage: "Sending message...",
+        missingKeyMessage: "Add your Web3Forms key in the portfolio data file to enable sending.",
+        errorMessage: "Failed to send message. Please try again or email directly.",
+        idleMessage: "I'll reply as soon as possible.",
+      },
+    },
+    footer: {
+      rightsReserved: "All rights reserved.",
+      signOff: "またね。",
+    },
+    articlesLabel: "Articles",
+    visitors: {
+      label: "Visitors",
+      loadingLabel: "Loading…",
+      unavailableLabel: "Unavailable",
+    },
+  },
 
   web3FormsAccessKey: import.meta.env["VITE_WEB3FORMS_KEY"] ?? "",
 };

@@ -4,9 +4,9 @@ export function Footer({ embedded = false }: { embedded?: boolean }) {
   const content = (
     <>
       <span>
-        © {new Date().getFullYear()} {portfolio.name}. All rights reserved.
+        © {new Date().getFullYear()} {portfolio.name}. {portfolio.copy.footer.rightsReserved}
       </span>
-      <span lang="ja">またね。</span>
+      <span lang="ja">{portfolio.copy.footer.signOff}</span>
     </>
   );
 
