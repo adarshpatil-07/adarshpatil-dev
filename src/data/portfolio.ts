@@ -448,7 +448,7 @@ export const portfolio: PortfolioData = {
 
   copy: {
     header: {
-      menuButton: "Menu",
+      menuButton: "☰",
       navigationLabel: "Main navigation",
       links: [
         { label: "Projects", id: "projects" },
