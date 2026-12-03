@@ -1,7 +1,14 @@
+import { useState } from "react";
 import { portfolio } from "@/data/portfolio";
 import { ArrowDownIcon, ArrowRightIcon, SocialIcon } from "@/components/portfolio/SocialIcons";
 
+import profile1 from "@/assets/profile1.jpeg";
+import profile2 from "@/assets/profile2.gif";
+import punisher from "@/assets/punisher.png";
+
 export function Hero() {
+  const [showSecondProfile, setShowSecondProfile] = useState(true);
+
   return (
     <section className="hero-section" aria-label={portfolio.copy.hero.sectionLabel}>
       <div className="hero-glow" aria-hidden="true" />
@@ -51,16 +58,28 @@ export function Hero() {
 
           <div className="hero-photo">
             <div className="hero-ring" aria-hidden="true" />
+
             <div className="hero-portrait-mask">
               <img
                 className="hero-portrait-img"
-                src={portfolio.profileImage}
+                src={showSecondProfile ? profile2 : profile1}
                 alt={portfolio.copy.hero.profileImageAlt}
                 width={400}
                 height={500}
                 fetchPriority="high"
               />
             </div>
+
+            <button
+              type="button"
+              className="hero-photo-toggle"
+              onClick={() => setShowSecondProfile((prev) => !prev)}
+              aria-label="Switch profile picture"
+              aria-pressed={showSecondProfile}
+              title="Switch profile picture"
+            >
+              <img src={punisher} alt="" aria-hidden="true" />
+            </button>
           </div>
 
           <a className="hero-scroll" href="#about">
