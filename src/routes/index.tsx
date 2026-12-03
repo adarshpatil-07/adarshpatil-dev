@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { About } from "@/components/portfolio/About";
 import { Contact } from "@/components/portfolio/Contact";
+import { Footer } from "@/components/portfolio/Footer";
 import { Header } from "@/components/portfolio/Header";
 import { Hero } from "@/components/portfolio/Hero";
 import { OpenSource } from "@/components/portfolio/OpenSource";
-import { Blogs } from "@/components/portfolio/blogs";
 import { Projects } from "@/components/portfolio/Projects";
 import { Skills } from "@/components/portfolio/Skills";
 import { Timeline } from "@/components/portfolio/Timeline";
@@ -12,20 +12,21 @@ import { portfolio } from "@/data/portfolio";
 
 export const Route = createFileRoute("/")({
   head: () => {
+    const title = `${portfolio.name} | ${portfolio.role}`;
     const description = `${portfolio.name} is a ${portfolio.role.toLowerCase()} focused on full-stack development, AI/ML systems, and building practical real-world software.`;
     return {
       meta: [
-        { title: `${portfolio.name} — ${portfolio.role}` },
+        { title },
         { name: "description", content: description },
-        { property: "og:title", content: `${portfolio.name} — ${portfolio.role}` },
+        { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: portfolio.siteUrl },
         { property: "og:type", content: "website" },
-        { property: "og:image", content: `${portfolio.siteUrl}/og-image-v2.png` },
+        { property: "og:image", content: `${portfolio.siteUrl}/og-image.png` },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: `${portfolio.name} — ${portfolio.role}` },
+        { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
-        { name: "twitter:image", content: `${portfolio.siteUrl}/og-image-v2.png` },
+        { name: "twitter:image", content: `${portfolio.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: portfolio.siteUrl }],
     };
@@ -37,16 +38,18 @@ function Index() {
   return (
     <>
       <Header />
-      <main>
+      <main id="home">
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <OpenSource />
-        <Blogs />
-        <Timeline />
-        <Contact />
+        <div className="wrap">
+          <About />
+          <Projects />
+          <Skills />
+          <Timeline />
+          <OpenSource />
+          <Contact />
+        </div>
       </main>
+      <Footer />
     </>
   );
 }

@@ -1,43 +1,48 @@
+import { useState } from "react";
 import { portfolio } from "@/data/portfolio";
+import { SkillIcon } from "@/components/portfolio/SocialIcons";
 
 export function Skills() {
+  const [showAll, setShowAll] = useState(false);
+
   return (
-    <section id="skills" className="site-section" style={{ paddingTop: 0 }}>
-      <div className="section-inner">
-        <h2 className="section-title">{portfolio.copy.skills.title}</h2>
-        <p className="section-subtitle">{portfolio.copy.skills.subtitle}</p>
+    <section className="section-band split-section" id="skills">
+      <div>
+        <h2 className="section-label">{portfolio.copy.skills.title}</h2>
+        <p className="section-sub">{portfolio.copy.skills.subtitle}</p>
+      </div>
 
-        {portfolio.skills.map((group) => (
-          <div className="skills-row" key={group.title}>
-            <h3>{group.title}</h3>
-
-            <div className="chips">
-              {group.skills.map((skill) => (
-                <span key={skill}>{skill}</span>
-              ))}
+      <div className="skills-content">
+        <div className="skills-grid">
+          {portfolio.featuredSkills.map((skill) => (
+            <div className="skill-tile" key={skill.name}>
+              <SkillIcon icon={skill.icon} />
+              <span>{skill.name}</span>
             </div>
-          </div>
-        ))}
-
-        <div className="github-activity">
-          <a className="ul" href={portfolio.githubUrl} target="_blank" rel="noopener">
-            {portfolio.copy.skills.githubActivityLabel}: {portfolio.githubUsername}
-          </a>
-
-          <a
-            className="github-card-link"
-            href={portfolio.githubStatsUrl}
-            target="_blank"
-            rel="noopener"
-          >
-            <img
-              className="github-card-image"
-              src={portfolio.githubStatsImageUrl}
-              alt={portfolio.copy.skills.githubStatsAlt}
-              loading="lazy"
-            />
-          </a>
+          ))}
         </div>
+
+        <div className="skills-toggle-wrap">
+          <button
+            type="button"
+            className="skills-toggle-btn"
+            aria-expanded={showAll}
+            onClick={() => setShowAll((value) => !value)}
+          >
+            {showAll ? portfolio.copy.skills.hideAllLabel : portfolio.copy.skills.showAllLabel}
+          </button>
+        </div>
+
+        {showAll ? (
+          <div className="skills-all-groups">
+            {portfolio.skills.map((group) => (
+              <div className="skills-group-row" key={group.title}>
+                <h3 className="skills-group-title">{group.title}</h3>
+                <p className="skills-group-items">{group.skills.join(", ")}</p>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

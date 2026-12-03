@@ -1,7 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ContactForm } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
 import { Header } from "@/components/portfolio/Header";
+import { ArrowLeftIcon } from "@/components/portfolio/SocialIcons";
 import { portfolio } from "@/data/portfolio";
 
 export const Route = createFileRoute("/contact")({
@@ -32,8 +33,18 @@ function ContactPage() {
   return (
     <>
       <Header />
-      <main className="route-main">
-        <ContactForm />
+      <main id="top" className="subpage-main">
+        <div className="wrap">
+          <Link to="/" className="back-link">
+            <ArrowLeftIcon />
+            <span>{portfolio.copy.projects.backHomeLabel}</span>
+          </Link>
+
+          <h1 className="subpage-title">{portfolio.copy.contact.form.title}</h1>
+          <p className="subpage-desc">{portfolio.copy.contact.form.introduction}</p>
+
+          <ContactForm />
+        </div>
       </main>
       <Footer />
     </>

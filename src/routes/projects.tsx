@@ -1,8 +1,9 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Header } from "@/components/portfolio/Header";
-import { Footer } from "@/components/portfolio/Footer";
 import { CompactProjectCard } from "@/components/portfolio/CompactProjectCard";
+import { Footer } from "@/components/portfolio/Footer";
+import { Header } from "@/components/portfolio/Header";
+import { ArrowLeftIcon } from "@/components/portfolio/SocialIcons";
 import { portfolio } from "@/data/portfolio";
 
 export const Route = createFileRoute("/projects")({
@@ -36,82 +37,66 @@ export const Route = createFileRoute("/projects")({
   component: ProjectsPage,
 });
 
-function buildCategories(projects: typeof portfolio.projects): string[] {
-  const seen = new Set<string>();
-  const cats: string[] = [];
-  for (const project of projects) {
-    for (const cat of project.categories) {
-      if (!seen.has(cat)) {
-        seen.add(cat);
-        cats.push(cat);
-      }
-    }
-  }
-  return ["All", ...cats.sort()];
-}
-
 function ProjectsPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
 
-  const ALL_CATEGORIES = useMemo(() => buildCategories(portfolio.projects), []);
   const [activeCategory, setActiveCategory] = useState("All");
 
   const visibleProjects = useMemo(
     () =>
       activeCategory === "All"
         ? portfolio.projects
-        : portfolio.projects.filter((p) => p.categories.includes(activeCategory)),
+        : portfolio.projects.filter((project) => project.categories.includes(activeCategory)),
     [activeCategory],
   );
 
   return (
     <>
       <Header />
-      <main id="top" className="route-main">
-        <section className="route-shell">
-          <div>
-            <Link to="/" className="ul">
-              Back to home
-            </Link>
+      <main id="top" className="subpage-main">
+        <div className="wrap">
+          <Link to="/" className="back-link">
+            <ArrowLeftIcon />
+            <span>{portfolio.copy.projects.backHomeLabel}</span>
+          </Link>
 
-            <div className="mt-4">
-              <span className="text-sm text-slate">Archive / All Projects</span>
-              <h1 className="route-heading">All projects</h1>
-              <p className="route-lede">
-                Experiments, tools, and systems shaped by curiosity, constraints, and practical
-                engineering.
-              </p>
-            </div>
+          <h1 className="subpage-title">{portfolio.copy.projects.archiveTitle}</h1>
+          <p className="subpage-desc">{portfolio.copy.projects.archiveDescription}</p>
+
+          <div
+            className="filter-chips"
+            role="group"
+            aria-label={portfolio.copy.projects.filterLabel}
+          >
+            {portfolio.copy.projects.filters.map((filter) => (
+              <button
+                key={filter.value}
+                type="button"
+                className="chip-btn"
+                aria-pressed={activeCategory === filter.value}
+                onClick={() => setActiveCategory(filter.value)}
+              >
+                {filter.label}
+              </button>
+            ))}
           </div>
 
-          <div className="route-filter" role="group" aria-label="Filter projects">
-            {ALL_CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  aria-pressed={isActive}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="full-project-grid">
+          <div className="archive-grid">
             {visibleProjects.length === 0 ? (
-              <p>No projects in this category yet.</p>
+              <p className="section-sub">{portfolio.copy.projects.emptyCategoryMessage}</p>
             ) : (
-              visibleProjects.map((project) => (
-                <CompactProjectCard key={project.title} project={project} />
+              visibleProjects.map((project, index) => (
+                <CompactProjectCard
+                  key={project.title}
+                  project={project}
+                  priority={index === 0}
+                />
               ))
             )}
           </div>
-        </section>
+        </div>
       </main>
       <Footer />
     </>

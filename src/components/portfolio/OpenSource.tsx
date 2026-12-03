@@ -1,100 +1,66 @@
-
-import { useState } from "react";
 import { portfolio } from "@/data/portfolio";
+import { ArrowRightIcon } from "@/components/portfolio/SocialIcons";
 
 export function OpenSource() {
-  const [openPRs, setOpenPRs] = useState<string[]>(() =>
-    portfolio.openSource[0] ? [portfolio.openSource[0].href] : [],
-  );
-
-  const togglePR = (href: string) => {
-    setOpenPRs((current) =>
-      current.includes(href)
-        ? current.filter((item) => item !== href)
-        : [...current, href],
-    );
-  };
+  const mergedPrCount = portfolio.openSource.length;
+  const repoCount = new Set(portfolio.openSource.map((item) => item.repoName)).size;
+  const projectCount = portfolio.projects.length;
 
   return (
-    <section
-      id="open-source"
-      className="site-section"
-      style={{ paddingTop: 0 }}
-    >
-      <div className="section-inner">
-        <h2 className="section-title">{portfolio.copy.openSource.title}</h2>
-        <p className="section-subtitle">
-          {portfolio.copy.openSource.subtitle}
-        </p>
+    <section className="section-band contrib-section" id="opensource">
+      <div>
+        <h2 className="section-label">{portfolio.copy.openSource.title}</h2>
+        <p className="section-sub">{portfolio.copy.openSource.subtitle}</p>
+      </div>
 
-        {portfolio.openSource.length > 0 && (
-          <div className="open-source-list">
-            {portfolio.openSource.map((pr) => {
-              const isOpen = openPRs.includes(pr.href);
+      <div className="contrib-copy">
+        <p>{portfolio.copy.openSource.description}</p>
+        <a
+          className="pill"
+          href={portfolio.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{portfolio.copy.openSource.ctaLabel}</span>
+          <ArrowRightIcon />
+        </a>
+      </div>
 
-              return (
-                <article className="open-source-card" key={pr.href}>
-                  <div className="open-source-card-header">
-                    <div className="open-source-card-heading">
-                      <b>{pr.mergeStatus}</b>
-                      <h3>{pr.title}</h3>
-                    </div>
-
-                    <button
-                      type="button"
-                      className="open-source-toggle"
-                      onClick={() => togglePR(pr.href)}
-                      aria-expanded={isOpen}
-                      aria-label={
-                        isOpen
-                          ? portfolio.copy.openSource.collapseDetailsLabel
-                          : portfolio.copy.openSource.expandDetailsLabel
-                      }
-                    >
-                      <span aria-hidden="true">
-                        {isOpen ? "⌃" : "⌄"}
-                      </span>
-                    </button>
-                  </div>
-
-                  {isOpen && (
-                    <div className="open-source-details">
-                      <p>{pr.description}</p>
-                      <p>{pr.contribution}</p>
-
-                      {pr.technologies.length > 0 && (
-                        <div className="open-source-technologies">
-                          {pr.technologies.map((technology) => (
-                            <span key={technology}>{technology}</span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  <a
-                    className="site-button open-source-link"
-                    href={pr.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {portfolio.copy.openSource.viewPullRequestLabel}
-                  </a>
-                </article>
-              );
-            })}
+      <div className="contrib-box">
+        <div className="contrib-stats">
+          <div>
+            <b>{mergedPrCount}</b>
+            <span>{portfolio.copy.openSource.statLabels.mergedPrs}</span>
           </div>
-        )}
+          <div>
+            <b>{repoCount}</b>
+            <span>{portfolio.copy.openSource.statLabels.repositories}</span>
+          </div>
+          <div>
+            <b>{projectCount}</b>
+            <span>{portfolio.copy.openSource.statLabels.projects}</span>
+          </div>
+        </div>
 
-        <p className="section-note">
-          <a
-            href={portfolio.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {portfolio.copy.openSource.viewAllLabel}
-          </a>
-        </p>
+        <div className="contrib-prs">
+          {portfolio.openSource.map((pr) => (
+            <div key={pr.href}>
+              <b className="contrib-pr-title">
+                {pr.repoName} #{pr.prNumber}
+              </b>
+              <small className="contrib-pr-note">{pr.contribution}</small>
+              <a
+                className="contrib-pr-link"
+                href={pr.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{portfolio.copy.openSource.viewPrLabel}</span>
+                <ArrowRightIcon />
+              </a>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

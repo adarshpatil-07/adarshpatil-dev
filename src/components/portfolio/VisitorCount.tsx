@@ -17,7 +17,7 @@ export function VisitorCount() {
           setResult({
             ok: false,
             count: null,
-            message: "Visitor statistics are temporarily unavailable. Please check back later.",
+            message: "Visitor statistics are temporarily unavailable.",
           });
         }
       });
@@ -34,9 +34,8 @@ export function VisitorCount() {
       : portfolio.copy.visitors.loadingLabel;
 
   return (
-    <p aria-live="polite">
+    <span aria-live="polite">
       {portfolio.copy.visitors.label}: {countLabel}
-      {result && !result.ok ? ` — ${result.message}` : null}
-    </p>
+    </span>
   );
 }

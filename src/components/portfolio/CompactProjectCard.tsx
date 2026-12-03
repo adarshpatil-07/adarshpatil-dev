@@ -1,32 +1,53 @@
 import { portfolio, type Project } from "@/data/portfolio";
+import { ArrowRightIcon } from "@/components/portfolio/SocialIcons";
 
-export function CompactProjectCard({ project }: { project: Project }) {
+export function CompactProjectCard({
+  project,
+  priority = false,
+}: {
+  project: Project;
+  priority?: boolean;
+}) {
   return (
-    <article className="full-project-card">
+    <article className="archive-card">
       <img
+        className="archive-card-img"
         src={project.image}
-        alt={`${project.title} ${portfolio.copy.projectCard.imageAltSuffix}`}
+        alt={`${project.title} ${portfolio.copy.projects.imageAltSuffix}`}
         width={1200}
-        height={760}
-        loading="lazy"
+        height={750}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
       />
-      <div className="full-project-card-content">
-        <h2>{project.title}</h2>
-        <p>{project.description}</p>
-        <div className="full-project-tags">
+      <div className="archive-card-body">
+        <h2 className="archive-card-title">{project.title}</h2>
+        <p className="archive-card-desc">{project.description}</p>
+        <div className="archive-card-tags">
           {project.tags.map((tag) => (
             <span key={tag}>{tag}</span>
           ))}
         </div>
-        <div className="full-project-links">
+        <div className="archive-card-links">
           {project.href ? (
-            <a href={project.href} target="_blank" rel="noopener">
-              {portfolio.copy.projectCard.viewProjectLabel}
+            <a
+              className="pill pill-solid"
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{portfolio.copy.projects.viewProjectLabel}</span>
+              <ArrowRightIcon />
             </a>
           ) : null}
           {project.sourceHref ? (
-            <a href={project.sourceHref} target="_blank" rel="noopener">
-              {portfolio.copy.projectCard.sourceLabel}
+            <a
+              className="pill"
+              href={project.sourceHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{portfolio.copy.projects.sourceLabel}</span>
+              <ArrowRightIcon />
             </a>
           ) : null}
         </div>

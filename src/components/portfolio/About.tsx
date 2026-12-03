@@ -1,30 +1,36 @@
 import { portfolio } from "@/data/portfolio";
+import { AboutFactIcon } from "@/components/portfolio/SocialIcons";
 
 export function About() {
+  const [lineOne, lineTwo] = portfolio.copy.about.headingLines;
+
   return (
-    <section id="about" className="site-section">
-      <div className="section-inner about-grid">
-        <div>
-          <h2 className="section-title">{portfolio.copy.about.title}</h2>
-          <p className="about-lead">{portfolio.about.lead}</p>
-        </div>
-        <dl>
-          {portfolio.about.details.map((detail) => (
-            <div className="about-row" key={detail.title}>
-              <dt>{detail.title}</dt>
-              <dd>{detail.description}</dd>
-            </div>
-          ))}
-          <div className="about-row">
-            <dt>{portfolio.copy.about.interestsLabel}</dt>
-            <dd className="chips">
-              {portfolio.about.interests.map((interest) => (
-                <span key={interest}>{interest}</span>
-              ))}
-            </dd>
-          </div>
-        </dl>
+    <section className="section-band about-section" id="about">
+      <div>
+        <h2 className="section-label">{portfolio.copy.about.title}</h2>
+        <p className="about-headline">
+          {lineOne}
+          <br />
+          {lineTwo}
+        </p>
+        <p className="about-summary">{portfolio.copy.about.summary}</p>
       </div>
+
+      <ul className="facts-list">
+        {portfolio.aboutFacts.map((fact) => (
+          <li key={fact.icon}>
+            <AboutFactIcon icon={fact.icon} />
+            <div>
+              {fact.lines.map((line) => (
+                <span className="fact-line" key={line.text}>
+                  {line.text}
+                  {line.boldSuffix ? <b>{line.boldSuffix}</b> : null}
+                </span>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
