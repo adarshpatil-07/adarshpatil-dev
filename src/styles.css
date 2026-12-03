@@ -1553,3 +1553,22 @@ p {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+.github-stats-card {
+  width: 100%;
+  max-width: 700px;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.github-stats-card a {
+  display: block;
+}
+
+.github-stats-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none;
+  outline: none;
+}
