@@ -443,16 +443,9 @@ export const portfolio: PortfolioData = {
       type: "Education",
     },
     {
-      when: "Open Source",
-      title: "Open Source Contributor",
-      organization: "Various Projects & Contributions",
-      type: "OpenSource",
-      includePRLinks: true,
-    },
-    {
       when: "Ongoing",
       title: "Learning & Exploring",
-      organization: "AI, Full-Stack Development, and Computer Architecture",
+      organization: "AI, Full-Stack Development, Open-Source Contributions, Computer Architecture",
       type: "Experience",
     },
   ],
@@ -474,8 +467,8 @@ export const portfolio: PortfolioData = {
     },
     hero: {
       greeting: "Hi, I’m",
-      subtitle: "Computer Engineering Student",
-      lead: "Building full-stack products and AI tools, exploring AI agents, open source.",
+      subtitle: "ᴄꜱᴇ ᴜɴᴅᴇʀɢʀᴀᴅ • ꜰᴜʟʟ-ꜱᴛᴀᴄᴋ ᴅᴇᴠᴇʟᴏᴘᴇʀ • ᴀɪ/ᴍʟ ᴇɴᴛʜᴜꜱɪᴀꜱᴛ",
+      lead: "Building full-stack products and AI tools, exploring AI agents & open source.",
       primaryCtaLabel: "View My Projects",
       secondaryCtaLabel: "About Me",
       resumeLabel: "Resume",
@@ -522,10 +515,10 @@ export const portfolio: PortfolioData = {
       subtitle: "Education & Experience.",
     },
     openSource: {
-      title: "Contributions",
+      title: "open source Contributions",
       subtitle: "My contributions to the community.",
       description:
-        "I love giving back to the developer community by contributing to open source projects.",
+        "Contributing to open source and collaborating with developers.",
       ctaLabel: "Explore My Contributions",
       viewPrLabel: "View PR",
       statLabels: {
