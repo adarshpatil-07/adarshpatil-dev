@@ -331,21 +331,16 @@ export const portfolio: PortfolioData = {
       {
         title: "Cinema",
         description: "Films are a big part of how I think about story and design.",
-        projectLabel: "AbsoluteCinema",
-        href: "https://absolute-cinema-coral.vercel.app/",
       },
       {
         title: "Books & philosophy",
         description:
           "Reading shapes how I think, and it led me to build a chatbot that talks through books.",
-        projectLabel: "Philosopher AI",
-        href: "https://github.com/adarshpatil-07/philosopher-ai",
       },
       {
         title: "Japanese culture",
         description: "Snowy villages, language learning, and quiet aesthetics.",
-        projectLabel: "Miyuki",
-        href: "https://miyuki-one.vercel.app/",
+
       },
       {
         title: "Chess",

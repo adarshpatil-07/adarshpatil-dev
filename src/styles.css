@@ -1868,3 +1868,68 @@ p {
 .github-stats-profile-link:hover svg {
   transform: translateX(3px);
 }
+
+
+.blog-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.blog-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0.4rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.blog-toggle-arrow {
+  display: flex;
+  transition: transform 0.25s ease;
+}
+
+.blog-toggle-arrow.is-expanded {
+  transform: rotate(0deg);
+}
+
+.blog-toggle-arrow:not(.is-expanded) {
+  transform: rotate(-90deg);
+}
+
+.blog-toggle-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.blog-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+
+/* Slightly smaller blog titles */
+.blog-card-title {
+  font-size: 1.05rem;
+}
+
+/* Article reference link */
+.blog-reference-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.blog-reference-link:hover {
+  color: var(--color-ink);
+}
