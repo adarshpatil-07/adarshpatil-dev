@@ -35,9 +35,28 @@ export interface FeaturedSkill {
   icon: SkillIconKey;
 }
 
-export interface AboutFact {
-  icon: "cap" | "pin" | "code" | "heart";
-  lines: { text: string; boldSuffix?: string }[];
+export interface AboutFocusArea {
+  title: string;
+  description: string;
+  tags: string[];
+}
+
+export interface AboutNowItem {
+  label: string;
+  value: string;
+}
+
+export interface AboutInterest {
+  title: string;
+  description: string;
+  projectLabel?: string;
+  href?: string;
+}
+
+export interface AboutData {
+  focusAreas: AboutFocusArea[];
+  now: AboutNowItem[];
+  interests: AboutInterest[];
 }
 
 export interface Project {
@@ -122,6 +141,14 @@ export interface PortfolioCopy {
     title: string;
     headingLines: [string, string];
     summary: string;
+    focusTitle: string;
+    nowTitle: string;
+    interestsTitle: string;
+    tagsLabel: string;
+    statLabels: {
+      projects: string;
+      mergedPrs: string;
+    };
   };
   projects: {
     title: string;
@@ -224,7 +251,7 @@ export interface PortfolioData {
   resumeHref: string;
   profileImage: string;
   socials: SocialLink[];
-  aboutFacts: AboutFact[];
+  about: AboutData;
   featuredSkills: FeaturedSkill[];
   skills: SkillGroup[];
   githubStats: GithubStatsConfig;
@@ -273,28 +300,60 @@ export const portfolio: PortfolioData = {
     },
   ],
 
-  aboutFacts: [
-    {
-      icon: "cap",
-      lines: [
-        { text: "B.Tech Computer Engineering" },
-        { text: "Suryodaya College of Engineering & Technology, ", boldSuffix: "Nagpur" },
-        { text: "(2025 to 2029)" },
-      ],
-    },
-    {
-      icon: "pin",
-      lines: [{ text: "Nagpur, Maharashtra, India" }],
-    },
-    {
-      icon: "code",
-      lines: [{ text: "C++, Python, React, TypeScript" }],
-    },
-    {
-      icon: "heart",
-      lines: [{ text: "Movies, Philosophy, Chess" }],
-    },
-  ],
+  about: {
+    focusAreas: [
+      {
+        title: "Full-stack products",
+        description:
+          "End-to-end apps, from API design to a polished interface and deployment.",
+        tags: ["React", "TypeScript", "FastAPI"],
+      },
+      {
+        title: "AI / ML & GenAI",
+        description:
+          "RAG pipelines, LLM-powered tools, and computer vision experiments.",
+        tags: ["LangChain", "ChromaDB", "TensorFlow"],
+      },
+      {
+        title: "Open source",
+        description:
+          "Merged contributions to community projects across docs, content, and tooling.",
+        tags: ["Git", "GitHub", "Markdown"],
+      },
+    ],
+    now: [
+      { label: "Building", value: "AI-powered full-stack products" },
+      { label: "Learning", value: "AI agents and LangChain" },
+      { label: "Exploring", value: "Open source contributions" },
+      { label: "Practising", value: "DSA and problem solving on LeetCode" },
+    ],
+    interests: [
+      {
+        title: "Cinema",
+        description: "Films are a big part of how I think about story and design.",
+        projectLabel: "AbsoluteCinema",
+        href: "https://absolute-cinema-coral.vercel.app/",
+      },
+      {
+        title: "Books & philosophy",
+        description:
+          "Reading shapes how I think, and it led me to build a chatbot that talks through books.",
+        projectLabel: "Philosopher AI",
+        href: "https://github.com/adarshpatil-07/philosopher-ai",
+      },
+      {
+        title: "Japanese culture",
+        description: "Snowy villages, language learning, and quiet aesthetics.",
+        projectLabel: "Miyuki",
+        href: "https://miyuki-one.vercel.app/",
+      },
+      {
+        title: "Chess",
+        description:
+          "Thinking a few moves ahead is a habit that carries into debugging and DSA.",
+      },
+    ],
+  },
 
   featuredSkills: [
     { name: "React", icon: "react" },
@@ -507,7 +566,15 @@ export const portfolio: PortfolioData = {
       title: "About Me",
       headingLines: ["Turning Ideas", "into Impact."],
       summary:
-        "I’m a Computer Engineering student passionate about building meaningful software, exploring AI and open source, and constantly learning new technologies.",
+        "I’m Adarsh, a full-stack developer who builds AI-powered products, from FastAPI backends and React interfaces to RAG pipelines on top of LLMs. I like shipping things people can actually use, and I contribute to open source to learn in public.",
+      focusTitle: "What I do",
+      nowTitle: "Right now",
+      interestsTitle: "Beyond the code",
+      tagsLabel: "Location and availability",
+      statLabels: {
+        projects: "Projects built",
+        mergedPrs: "Merged PRs",
+      },
     },
     projects: {
       title: "My Projects",
@@ -562,9 +629,9 @@ export const portfolio: PortfolioData = {
     },
     blogs: {
       title: "My Blogs",
-      subtitle: "Articles and guides I have written.",
-      tagsLabel: "Article tags",
-      readLabel: "Read article",
+      subtitle: "Things I've written and shared.",
+      tagsLabel: "Blog topics",
+      readLabel: "Read on Medium",
     },
     contact: {
       title: "Let’s Connect",
