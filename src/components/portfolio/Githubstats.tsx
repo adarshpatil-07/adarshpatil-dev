@@ -1,15 +1,35 @@
+import { portfolio } from "@/data/portfolio"; // adjust to your actual path
+
 export function Githubstats() {
+  const { githubStats, copy } = portfolio;
+  const { username, cardBaseUrl, profileBaseUrl, theme } = githubStats;
+
+  const cardUrl = `${cardBaseUrl}/${username}?theme=${theme}`;
+  const profileUrl = `${profileBaseUrl}/${username}`;
+
   return (
-    <div className="github-stats-card" style={{ backgroundColor: "transparent" }}>
-      <a href="https://gitshine.com/stats/adarshpatil-07" target="_blank" rel="noopener noreferrer">
-        <img
-          src="https://gitshine.com/card/adarshpatil-07?theme=transparent"
-          alt="Adarsh's GitHub contribution calendar"
-          loading="lazy"
-          style={{ clipPath: "inset(1px)" }}
-        />
-      </a>
-    </div>
+    <section id="github-stats" aria-labelledby="github-stats-title">
+      <header>
+        <h2 id="github-stats-title">{copy.githubStats.title}</h2>
+        <p>{copy.githubStats.subtitle}</p>
+      </header>
+
+      <div className="github-stats-card" style={{ backgroundColor: "transparent" }}>
+        <a
+          href={profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={copy.githubStats.linkLabel}
+        >
+          <img
+            src={cardUrl}
+            alt={copy.githubStats.imageAlt}
+            loading="lazy"
+            style={{ clipPath: "inset(1px)" }}
+          />
+        </a>
+      </div>
+    </section>
   );
 }
 

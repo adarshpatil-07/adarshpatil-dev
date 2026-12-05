@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { About } from "@/components/portfolio/About";
+import { Blogs } from "@/components/portfolio/Blogs";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
 import { Header } from "@/components/portfolio/Header";
@@ -7,7 +8,7 @@ import { Hero } from "@/components/portfolio/Hero";
 import { OpenSource } from "@/components/portfolio/OpenSource";
 import { Projects } from "@/components/portfolio/Projects";
 import { Skills } from "@/components/portfolio/Skills";
-import {Githubstats} from "@/components/portfolio/Githubstats";
+import { Githubstats } from "@/components/portfolio/Githubstats";
 import { Timeline } from "@/components/portfolio/Timeline";
 import { portfolio } from "@/data/portfolio";
 
@@ -48,6 +49,7 @@ function Index() {
           <Githubstats />
           <Timeline />
           <OpenSource />
+          <Blogs />
           <Contact />
         </div>
       </main>

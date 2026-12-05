@@ -73,6 +73,13 @@ export interface OpenSourceContribution {
   isDemo: boolean;
 }
 
+export interface GithubStatsConfig {
+  username: string;
+  cardBaseUrl: string;
+  profileBaseUrl: string;
+  theme: string;
+}
+
 export interface BlogPost {
   title: string;
   platform: string;
@@ -137,6 +144,12 @@ export interface PortfolioCopy {
     showAllLabel: string;
     hideAllLabel: string;
   };
+  githubStats: {
+    title: string;
+    subtitle: string;
+    imageAlt: string;
+    linkLabel: string;
+  };
   timeline: {
     title: string;
     subtitle: string;
@@ -152,6 +165,12 @@ export interface PortfolioCopy {
       repositories: string;
       projects: string;
     };
+  };
+  blogs: {
+    title: string;
+    subtitle: string;
+    tagsLabel: string;
+    readLabel: string;
   };
   contact: {
     title: string;
@@ -208,6 +227,7 @@ export interface PortfolioData {
   aboutFacts: AboutFact[];
   featuredSkills: FeaturedSkill[];
   skills: SkillGroup[];
+  githubStats: GithubStatsConfig;
   projects: Project[];
   openSource: OpenSourceContribution[];
   blogs: BlogPost[];
@@ -326,6 +346,13 @@ export const portfolio: PortfolioData = {
       skills: ["Git", "GitHub Actions", "Docker", "Linux", "Vite", "Streamlit", "Figma", "Canva"],
     },
   ],
+
+  githubStats: {
+    username: "adarshpatil-07",
+    cardBaseUrl: "https://gitshine.com/card",
+    profileBaseUrl: "https://gitshine.com/stats",
+    theme: "transparent",
+  },
 
   projects: [
     {
@@ -510,6 +537,12 @@ export const portfolio: PortfolioData = {
       showAllLabel: "View full stack",
       hideAllLabel: "Show core tools",
     },
+    githubStats: {
+      title: "GitHub Activity",
+      subtitle: "My contribution calendar.",
+      imageAlt: "Adarsh's GitHub contribution calendar",
+      linkLabel: "View GitHub contribution stats",
+    },
     timeline: {
       title: "My Journey",
       subtitle: "Education & Experience.",
@@ -526,6 +559,12 @@ export const portfolio: PortfolioData = {
         repositories: "Repositories",
         projects: "Projects",
       },
+    },
+    blogs: {
+      title: "My Blogs",
+      subtitle: "Articles and guides I have written.",
+      tagsLabel: "Article tags",
+      readLabel: "Read article",
     },
     contact: {
       title: "Let’s Connect",
