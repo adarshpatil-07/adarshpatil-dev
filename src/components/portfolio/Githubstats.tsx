@@ -1,4 +1,5 @@
-import { portfolio } from "@/data/portfolio"; // adjust to your actual path
+import { portfolio } from "@/data/portfolio";
+import { ArrowRightIcon } from "@/components/portfolio/SocialIcons";
 
 export function Githubstats() {
   const { githubStats, copy } = portfolio;
@@ -8,25 +9,31 @@ export function Githubstats() {
   const profileUrl = `${profileBaseUrl}/${username}`;
 
   return (
-    <section id="github-stats" aria-labelledby="github-stats-title">
-      <header>
-        <h2 id="github-stats-title">{copy.githubStats.title}</h2>
-        <p>{copy.githubStats.subtitle}</p>
-      </header>
+    <section className="section-band split-section github-stats-section" id="github-stats">
+      <div>
+        <h2 className="section-label">{copy.githubStats.title}</h2>
+        <p className="section-sub">{copy.githubStats.subtitle}</p>
+      </div>
 
-      <div className="github-stats-card" style={{ backgroundColor: "transparent" }}>
-        <a
-          href={profileUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={copy.githubStats.linkLabel}
-        >
+      <div className="github-stats-card">
+        <a className="github-stats-image-link" href={profileUrl} target="_blank" rel="noopener noreferrer">
           <img
             src={cardUrl}
             alt={copy.githubStats.imageAlt}
             loading="lazy"
-            style={{ clipPath: "inset(1px)" }}
           />
+        </a>
+
+        <a
+          className="github-stats-profile-link"
+          href={profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${copy.githubStats.linkLabel}: ${username}`}
+        >
+          <span>@{username}</span>
+          <span>{copy.githubStats.linkLabel}</span>
+          <ArrowRightIcon />
         </a>
       </div>
     </section>

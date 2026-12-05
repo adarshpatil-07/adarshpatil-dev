@@ -1806,19 +1806,65 @@ p {
 
 .github-stats-card {
   width: 100%;
-  max-width: 700px;
-  margin-inline: auto;
+  min-width: 0;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
   overflow: hidden;
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
 }
 
-.github-stats-card a {
+.github-stats-card:hover {
+  border-color: var(--color-rule-strong);
+  background: var(--color-surface-hover);
+}
+
+.github-stats-image-link {
   display: block;
+  padding: var(--space-md);
 }
 
-.github-stats-card img {
+.github-stats-image-link img {
   display: block;
   width: 100%;
   height: auto;
-  border: none;
-  outline: none;
+  clip-path: inset(1px);
+}
+
+.github-stats-profile-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 52px;
+  border-top: 1px solid var(--color-rule);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-muted);
+  font-size: 12.5px;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.github-stats-profile-link span:first-child {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.github-stats-profile-link span:nth-child(2) {
+  justify-self: end;
+  text-align: right;
+}
+
+.github-stats-profile-link svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-ink);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.github-stats-profile-link:hover {
+  color: var(--color-ink);
+}
+
+.github-stats-profile-link:hover svg {
+  transform: translateX(3px);
 }
