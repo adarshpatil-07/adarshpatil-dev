@@ -1330,20 +1330,25 @@ p {
   line-height: 1.5;
 }
 
-/* Atmospheric horizon above footer */
+
+/* Cinematic image above footer */
 .footer-hills {
-  height: 72px;
-  background: linear-gradient(transparent, var(--color-silhouette));
-  opacity: 0.55;
-  -webkit-mask-image:
-    radial-gradient(120% 100% at 30% 100%, var(--color-mask-solid) 40%, transparent 41%),
-    radial-gradient(90% 100% at 85% 100%, var(--color-mask-solid) 40%, transparent 41%);
-  mask-image:
-    radial-gradient(120% 100% at 30% 100%, var(--color-mask-solid) 40%, transparent 41%),
-    radial-gradient(90% 100% at 85% 100%, var(--color-mask-solid) 40%, transparent 41%);
+  height: 160px;
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 20%,
+      var(--color-silhouette) 100%
+    ),
+    url("/images/footer-night.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 60%;
+  opacity: 0.85;
   pointer-events: none;
 }
 
+/* Footer */
 .site-footer {
   border-top: 1px solid var(--color-rule);
   padding: var(--space-lg) 0;
@@ -1377,6 +1382,7 @@ p {
   height: 13px;
   color: var(--color-muted);
 }
+
 
 /* Subpages (/projects and /contact) */
 .subpage-main {
