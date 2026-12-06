@@ -330,22 +330,22 @@ export const portfolio: PortfolioData = {
     interests: [
       {
         title: "Cinema",
-        description: "Films are a big part of how I think about story and design.",
+        description: "A little obsessed with stories, plot twists, and the occasional existential crisis.",
       },
       {
         title: "Books & philosophy",
         description:
-          "Reading shapes how I think, and it led me to build a chatbot that talks through books.",
+          "The more I read, the less I know. Character development, I guess.",
       },
       {
-        title: "Japanese culture",
-        description: "Snowy villages, language learning, and quiet aesthetics.",
+        title: "Anime & manga",
+        description: "My watchlist is longer than the average shonen training arc.",
 
       },
       {
         title: "Chess",
         description:
-          "Thinking a few moves ahead is a habit that carries into debugging and DSA.",
+          "Aura +1000, Elo -500.",
       },
     ],
   },
