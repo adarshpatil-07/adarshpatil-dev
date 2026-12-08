@@ -1,5 +1,6 @@
 import telemetryImage from "@/assets/project-telemetry.jpg";
 import labImage from "@/assets/project-lab.jpg";
+import NutriScan from "@/assets/NutriScan.jpg" ;
 import boardImage from "@/assets/project-board.jpg";
 import philosopherImage from "@/assets/philosopher-ai.webp";
 import AbsoluteCinema from "@/assets/AbsoluteCinema.png";
@@ -410,6 +411,17 @@ export const portfolio: PortfolioData = {
 
   projects: [
     {
+      title: "NutriScan",
+      description:
+        "AI-assisted food label scanner that reads nutrition labels with OCR and explains them in plain language, with scan history and a dietary profile.",
+      image: NutriScan,
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Tesseract.js"],
+      categories: ["Full Stack"],
+      href: "https://getnutriscan.vercel.app",
+      sourceHref: "https://github.com/adarshpatil-07/NutriScan-An-AI-Assisted-Smart-Food-Label-Scanner",
+      featuredOrder: 1,
+    },
+    {
       title: "AbsoluteCinema",
       description:
         "Discover and explore movies with IMDb and Letterboxd watchlists and reviews.",
@@ -418,7 +430,7 @@ export const portfolio: PortfolioData = {
       categories: ["Full Stack"],
       href: "https://absolute-cinema-coral.vercel.app/",
       sourceHref: "https://github.com/adarshpatil-07/absolute-cinema",
-      featuredOrder: 1,
+      featuredOrder: 2,
     },
     {
       title: "Miyuki (美雪)",
@@ -429,7 +441,7 @@ export const portfolio: PortfolioData = {
       categories: ["Creative Frontend"],
       href: "https://miyuki-one.vercel.app/",
       sourceHref: "https://github.com/adarshpatil-07/miyuki",
-      featuredOrder: 2,
+      featuredOrder: 3,
     },
     {
       title: "RAG Document Q&A Chatbot",
@@ -441,7 +453,7 @@ export const portfolio: PortfolioData = {
       href: "https://adarsh-rag-chatbot.streamlit.app/",
       sourceHref:
         "https://github.com/adarshpatil-07/Datheon_Python_Generative_AI_LangChain_Internship",
-      featuredOrder: 3,
+      featuredOrder: 4,
     },
     {
       title: "Philosopher AI",
@@ -452,7 +464,7 @@ export const portfolio: PortfolioData = {
       categories: ["Generative AI", "Full Stack"],
       href: "https://github.com/adarshpatil-07/philosopher-ai",
       sourceHref: "https://github.com/adarshpatil-07/philosopher-ai",
-      featuredOrder: 4,
+      featuredOrder: 5,
     },
     {
       title: "TensorFlow Computer Vision",
