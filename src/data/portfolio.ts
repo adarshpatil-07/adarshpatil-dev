@@ -430,7 +430,7 @@ export const portfolio: PortfolioData = {
       categories: ["Full Stack"],
       href: "https://absolute-cinema-coral.vercel.app/",
       sourceHref: "https://github.com/adarshpatil-07/absolute-cinema",
-      featuredOrder: 2,
+      featuredOrder: 4,
     },
     {
       title: "Miyuki (美雪)",
@@ -441,7 +441,7 @@ export const portfolio: PortfolioData = {
       categories: ["Creative Frontend"],
       href: "https://miyuki-one.vercel.app/",
       sourceHref: "https://github.com/adarshpatil-07/miyuki",
-      featuredOrder: 3,
+      featuredOrder: 2,
     },
     {
       title: "RAG Document Q&A Chatbot",
@@ -453,7 +453,7 @@ export const portfolio: PortfolioData = {
       href: "https://adarsh-rag-chatbot.streamlit.app/",
       sourceHref:
         "https://github.com/adarshpatil-07/Datheon_Python_Generative_AI_LangChain_Internship",
-      featuredOrder: 4,
+      featuredOrder: 3,
     },
     {
       title: "Philosopher AI",
