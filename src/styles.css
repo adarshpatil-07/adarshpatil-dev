@@ -1,15 +1,16 @@
-/* Hallmark · theme: custom · idea: "Monochrome editorial engineering portfolio with subtle studio portrait depth" · vibe: "quiet monochrome precision with human warmth" · hero: Settled · nav: centered · footer: colophon · posture: Restrained · axes: dark/grotesk-sans/neutral · modes: light+dark · v2.0.0
- * Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V5 · weakest: S, monochrome layouts risk feeling generic without the masked studio portrait and computed GitHub PR card; anchored with Adarsh's real portrait and live data
- * Hallmark · waive 1 · Inter pinned by user visual and HTML reference · user-provided preview.webp and HTML reference specify Inter throughout
- * Hallmark · waive 66 · hero scroll cue pinned by user references · user-provided preview.webp and HTML reference include Scroll to explore at base of hero
- * Hallmark · waive 29 · subtle monochrome vignette behind portrait · user-provided preview.webp uses a subtle neutral studio vignette behind the portrait
- * Hallmark · answered F4 · primary pill sits beside one quiet outline pill in the hero as shown in preview.webp
+/* Adarsh Patil · portfolio stylesheet v3
+ * Dark  : pure blackish canvas, faint ambient light behind frosted-glass panels
+ * Light : notebook paper (ruled lines + red margin) with translucent glass sheets on top
+ * Tech/brand icons always keep their own colours in both themes
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss" source(none);
 @source "../src";
 
+/* =========================================================
+   TOKENS · DARK (default)
+   ========================================================= */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -17,32 +18,52 @@
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --color-paper: #070708;
-  --color-paper-2: #0e0e11;
-  --color-paper-3: #16161a;
-  --color-ink: #f4f4f5;
-  --color-ink-2: #d4d4d8;
-  --color-muted: #a1a1a6;
-  --color-faint: #71717a;
-  --color-rule: rgb(255 255 255 / 12%);
-  --color-rule-strong: rgb(255 255 255 / 26%);
-  --color-surface: rgb(255 255 255 / 3%);
-  --color-surface-hover: rgb(255 255 255 / 7%);
-  --color-btn: #f4f4f5;
-  --color-btn-hover: #e4e4e7;
+  --color-paper: #050505;
+  --color-paper-2: #0b0b0c;
+  --color-paper-3: #131315;
+  --color-ink: #f5f5f6;
+  --color-ink-2: #d6d6da;
+  --color-muted: #a3a3aa;
+  --color-faint: #74747c;
+  --color-rule: rgb(255 255 255 / 11%);
+  --color-rule-strong: rgb(255 255 255 / 24%);
+  --color-surface: rgb(255 255 255 / 4%);
+  --color-surface-hover: rgb(255 255 255 / 8%);
+  --color-btn: #f5f5f6;
+  --color-btn-hover: #e2e2e6;
   --color-btn-ink: #09090b;
-  --color-focus: #f4f4f5;
-  --color-silhouette: #2a2a2d;
-  --color-vignette: rgb(255 255 255 / 5.5%);
+  --color-focus: #f5f5f6;
+  --color-silhouette: #26262a;
+  --color-vignette: rgb(255 255 255 / 7%);
   --color-mask-solid: #09090b;
-  --color-header-bg: rgb(7 7 8 / 78%);
+  --color-header-bg: rgb(5 5 5 / 60%);
   --color-error: #f87171;
   --color-success: #4ade80;
 
+  /* Glass */
+  --glass-bg: rgb(255 255 255 / 4.5%);
+  --glass-bg-hover: rgb(255 255 255 / 8%);
+  --glass-bg-strong: rgb(14 14 16 / 78%);
+  --glass-input-bg: rgb(255 255 255 / 4%);
+  --glass-border: rgb(255 255 255 / 11%);
+  --glass-border-hover: rgb(255 255 255 / 24%);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 9%);
+  --glass-shadow: 0 12px 32px -14px rgb(0 0 0 / 80%);
+  --glass-blur: blur(18px) saturate(150%);
+
+  /* Page background: ambient light only, so the glass has something to refract */
+  --bg-image:
+    radial-gradient(60% 48% at 10% 0%, rgb(255 255 255 / 7%), transparent 70%),
+    radial-gradient(48% 44% at 94% 32%, rgb(125 140 255 / 7%), transparent 70%),
+    radial-gradient(56% 48% at 28% 100%, rgb(255 255 255 / 5%), transparent 70%);
+  --bg-size: 100% 100%, 100% 100%, 100% 100%;
+  --bg-attach: fixed, fixed, fixed;
+
+  /* Brand colours (kept in colour on every theme) */
   --brand-react: #61dafb;
   --brand-ts: #3178c6;
-  --brand-ts-ink: #f4f4f5;
-  --brand-next: #f4f4f5;
+  --brand-ts-ink: #f5f5f6;
+  --brand-next: #f5f5f6;
   --brand-tailwind: #38bdf8;
   --brand-python-blue: #3776ab;
   --brand-python-yellow: #ffd43b;
@@ -62,9 +83,11 @@
   --space-2xl: 48px;
   --space-3xl: 64px;
 
+  --radius-3xs: 2px;
   --radius-sm: 8px;
   --radius-md: 10px;
-  --radius-lg: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
   --radius-pill: 999px;
 
   --dur-micro: 120ms;
@@ -80,34 +103,63 @@
   --gutter: clamp(20px, 6vw, 64px);
 }
 
+/* =========================================================
+   TOKENS · LIGHT (notebook paper)
+   ========================================================= */
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-paper: #f5f5f4;
-  --color-paper-2: #eaeae7;
-  --color-paper-3: #deded9;
-  --color-ink: #0c0c0d;
-  --color-ink-2: #27272a;
-  --color-muted: #52525a;
-  --color-faint: #717178;
-  --color-rule: rgb(0 0 0 / 13%);
-  --color-rule-strong: rgb(0 0 0 / 28%);
-  --color-surface: rgb(0 0 0 / 3%);
-  --color-surface-hover: rgb(0 0 0 / 7%);
-  --color-btn: #0c0c0d;
-  --color-btn-hover: #27272a;
-  --color-btn-ink: #f5f5f4;
-  --color-focus: #0c0c0d;
-  --color-silhouette: #c9c9c5;
-  --color-vignette: rgb(0 0 0 / 4.5%);
-  --color-header-bg: rgb(245 245 244 / 82%);
+  --color-paper: #f7f5ed;
+  --color-paper-2: #efece1;
+  --color-paper-3: #e4e1d3;
+  --color-ink: #121210;
+  --color-ink-2: #2a2a27;
+  --color-muted: #55534b;
+  --color-faint: #77746a;
+  --color-rule: rgb(40 36 20 / 14%);
+  --color-rule-strong: rgb(40 36 20 / 30%);
+  --color-surface: rgb(255 255 255 / 50%);
+  --color-surface-hover: rgb(255 255 255 / 75%);
+  --color-btn: #121210;
+  --color-btn-hover: #2a2a27;
+  --color-btn-ink: #f7f5ed;
+  --color-focus: #121210;
+  --color-silhouette: #cfccbd;
+  --color-vignette: rgb(60 50 20 / 6%);
+  --color-header-bg: rgb(247 245 237 / 68%);
   --color-error: #b91c1c;
   --color-success: #15803d;
 
-  --brand-next: #0c0c0d;
+  --glass-bg: rgb(255 255 255 / 52%);
+  --glass-bg-hover: rgb(255 255 255 / 76%);
+  --glass-bg-strong: rgb(250 248 241 / 90%);
+  --glass-input-bg: rgb(255 255 255 / 66%);
+  --glass-border: rgb(40 36 20 / 11%);
+  --glass-border-hover: rgb(40 36 20 / 26%);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 95%);
+  --glass-shadow: 0 10px 28px -14px rgb(60 50 20 / 30%);
+  --glass-blur: blur(14px) saturate(170%);
+
+  /* Notebook paper: red margin line + blue ruled lines scroll with the page,
+     soft colour washes stay fixed so the glass has colour to blur */
+  --paper-rule: rgb(70 115 190 / 15%);
+  --paper-margin: rgb(214 78 78 / 30%);
+  --paper-margin-x: max(14px, calc(50% - 530px));
+  --bg-image:
+    linear-gradient(90deg, transparent var(--paper-margin-x), var(--paper-margin) var(--paper-margin-x), var(--paper-margin) calc(var(--paper-margin-x) + 1.5px), transparent calc(var(--paper-margin-x) + 1.5px)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--paper-rule) 31px, var(--paper-rule) 32px),
+    radial-gradient(52% 46% at 96% 6%, rgb(120 165 255 / 15%), transparent 70%),
+    radial-gradient(50% 46% at 0% 96%, rgb(255 190 150 / 16%), transparent 70%);
+  --bg-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  --bg-attach: scroll, scroll, fixed, fixed;
+
+  --brand-next: #121210;
   --brand-langchain: #3f3f46;
   --brand-django: #0c4b33;
 }
 
+/* =========================================================
+   BASE
+   ========================================================= */
 *,
 *::before,
 *::after {
@@ -127,6 +179,10 @@ body {
   font-size: 16px;
   line-height: 1.55;
   background-color: var(--color-paper);
+  background-image: var(--bg-image);
+  background-size: var(--bg-size);
+  background-attachment: var(--bg-attach);
+  background-repeat: no-repeat;
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -181,14 +237,104 @@ p {
   padding-inline: var(--gutter);
 }
 
-/* Header */
+/* =========================================================
+   GLASS SYSTEM
+   ========================================================= */
+
+/* Large panels */
+.about-now,
+.about-card,
+.about-tile,
+.project-row,
+.skill-tile,
+.blog-card,
+.contrib-box,
+.github-stats-card,
+.archive-card,
+.contact-meta-card,
+.contact-form-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.about-card:hover,
+.about-tile:hover,
+.project-row:hover,
+.skill-tile:hover,
+.blog-card:hover,
+.contrib-box:hover,
+.github-stats-card:hover,
+.archive-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+}
+
+/* Small controls */
+.icon-btn,
+.ext-btn,
+.pill,
+.chip-btn,
+.skills-toggle-btn,
+.hero-photo-toggle {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.icon-btn:hover,
+.ext-btn:hover,
+.pill:hover,
+.chip-btn:hover,
+.skills-toggle-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+}
+
+/* Fallbacks: no backdrop-filter support, or the user asked for less transparency */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  :root[data-theme="dark"] {
+    --glass-bg: rgb(22 22 25 / 94%);
+    --glass-bg-hover: rgb(30 30 34 / 96%);
+  }
+
+  :root[data-theme="light"] {
+    --glass-bg: rgb(255 255 255 / 92%);
+    --glass-bg-hover: rgb(255 255 255 / 98%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root[data-theme="dark"] {
+    --glass-bg: rgb(22 22 25 / 96%);
+    --glass-bg-hover: rgb(30 30 34 / 98%);
+    --glass-blur: none;
+  }
+
+  :root[data-theme="light"] {
+    --glass-bg: rgb(255 255 255 / 94%);
+    --glass-bg-hover: rgb(255 255 255 / 100%);
+    --glass-blur: none;
+  }
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
 .site-header {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: var(--z-sticky-nav);
   background: var(--color-header-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
 }
 
 .site-header-bar {
@@ -243,8 +389,6 @@ p {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid var(--color-rule);
-  background: var(--color-surface-hover);
   display: grid;
   place-items: center;
   color: var(--color-ink);
@@ -255,11 +399,6 @@ p {
   content: "";
   position: absolute;
   inset: -4px;
-}
-
-.icon-btn:hover {
-  border-color: var(--color-rule-strong);
-  background: var(--color-paper-3);
 }
 
 .icon-btn:active {
@@ -287,18 +426,12 @@ p {
   display: block;
 }
 
-/* Hero */
+/* =========================================================
+   HERO
+   ========================================================= */
 .hero-section {
   position: relative;
   isolation: isolate;
-}
-
-.hero-glow {
-  position: absolute;
-  inset: -64px 0 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(circle at 72% 42%, var(--color-vignette), transparent 52%);
 }
 
 .hero {
@@ -374,8 +507,6 @@ p {
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 500;
-  border: 1px solid var(--color-rule);
-  background: var(--color-surface);
   color: var(--color-ink);
   white-space: nowrap;
   transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
@@ -387,11 +518,6 @@ p {
   flex-shrink: 0;
 }
 
-.pill:hover {
-  border-color: var(--color-rule-strong);
-  background: var(--color-surface-hover);
-}
-
 .pill:active {
   transform: translateY(1px);
 }
@@ -400,6 +526,9 @@ p {
   background: var(--color-btn);
   color: var(--color-btn-ink);
   border-color: var(--color-btn);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .pill-solid:hover {
@@ -426,7 +555,7 @@ p {
 
 .socials-row a:hover {
   opacity: 1;
-  background: var(--color-surface-hover);
+  background: var(--glass-bg-hover);
 }
 
 .socials-row a:active {
@@ -438,7 +567,7 @@ p {
   height: 19px;
 }
 
-/* Portrait framing matching preview.webp */
+/* Portrait: outer ring removed, soft light behind the subject instead */
 .hero-photo {
   position: relative;
   display: grid;
@@ -449,18 +578,21 @@ p {
   pointer-events: none;
 }
 
-.hero-ring {
+.hero-photo::before {
+  content: "";
   position: absolute;
-  left: 7%;
-  top: 7%;
-  width: 86%;
-  aspect-ratio: 1;
-  border: 1px solid var(--color-rule);
-  border-radius: 50%;
+  inset: 2% -6% 6%;
+  background: radial-gradient(closest-side, var(--color-vignette), transparent 100%);
+  z-index: 0;
+}
+
+.hero-ring {
+  display: none;
 }
 
 .hero-portrait-mask {
   position: relative;
+  z-index: 1;
   width: 92%;
   height: 96%;
   display: flex;
@@ -527,7 +659,9 @@ p {
   border-radius: var(--radius-3xs);
 }
 
-/* Shared Section Headings */
+/* =========================================================
+   SHARED SECTION HEADINGS
+   ========================================================= */
 .section-band {
   position: relative;
   padding: 72px 0;
@@ -561,10 +695,11 @@ p {
   margin: 0;
 }
 
-/* About Section */
+/* =========================================================
+   ABOUT
+   ========================================================= */
 .about-section {
   --about-line: color-mix(in srgb, var(--color-ink) 14%, transparent);
-  --about-surface: color-mix(in srgb, var(--color-ink) 4%, transparent);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -581,12 +716,12 @@ p {
   height: 80%;
   pointer-events: none;
   background: radial-gradient(closest-side ellipse at 62% 65%, var(--color-silhouette), transparent 95%);
-  opacity: 0.35;
+  opacity: 0.3;
   z-index: 0;
 }
 
 :root[data-theme="light"] .about-section::after {
-  opacity: 0.16;
+  opacity: 0.14;
 }
 
 .about-section > * {
@@ -630,9 +765,7 @@ p {
 .about-now,
 .about-card,
 .about-tile {
-  border: 1px solid var(--about-line);
-  background: var(--about-surface);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   padding: var(--space-lg);
 }
 
@@ -749,13 +882,12 @@ p {
 
 .about-card,
 .about-tile {
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .about-card:hover,
 .about-tile:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--color-ink) 30%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -770,7 +902,9 @@ p {
   }
 }
 
-/* Projects Section */
+/* =========================================================
+   PROJECTS
+   ========================================================= */
 .projects-head {
   display: flex;
   align-items: center;
@@ -813,8 +947,6 @@ p {
 }
 
 .chip-btn {
-  border: 1px solid var(--color-rule);
-  background: transparent;
   border-radius: var(--radius-pill);
   padding: 0 var(--space-md);
   min-height: 44px;
@@ -825,7 +957,6 @@ p {
 
 .chip-btn:hover {
   color: var(--color-ink);
-  border-color: var(--color-rule-strong);
 }
 
 .chip-btn:active {
@@ -836,6 +967,7 @@ p {
   background: var(--color-btn);
   color: var(--color-btn-ink);
   border-color: var(--color-btn);
+  box-shadow: none;
 }
 
 .projects-list {
@@ -850,8 +982,6 @@ p {
   grid-template-columns: 180px minmax(0, 1fr) auto;
   gap: var(--space-md);
   align-items: center;
-  border: 1px solid var(--color-rule);
-  background: var(--color-surface);
   border-radius: var(--radius-lg);
   padding: 0 var(--space-md) 0 0;
   overflow: hidden;
@@ -859,15 +989,10 @@ p {
   transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
 }
 
-.project-row:hover {
-  border-color: var(--color-rule-strong);
-  background: var(--color-surface-hover);
-}
-
 .project-thumb-wrap {
   align-self: stretch;
   min-height: 84px;
-  border-right: 1px solid var(--color-rule);
+  border-right: 1px solid var(--glass-border);
   background: var(--color-paper-2);
   overflow: hidden;
 }
@@ -916,11 +1041,9 @@ p {
   position: relative;
   width: 32px;
   height: 32px;
-  border: 1px solid var(--color-rule);
   border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
-  background: var(--color-surface-hover);
   color: var(--color-ink);
   transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
@@ -929,11 +1052,6 @@ p {
   content: "";
   position: absolute;
   inset: -6px;
-}
-
-.ext-btn:hover {
-  border-color: var(--color-rule-strong);
-  background: var(--color-paper-3);
 }
 
 .ext-btn:active {
@@ -945,7 +1063,9 @@ p {
   height: 14px;
 }
 
-/* Split Sections (Skills & Journey) */
+/* =========================================================
+   SPLIT SECTIONS (Skills & Journey)
+   ========================================================= */
 .split-section {
   display: grid;
   grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
@@ -953,7 +1073,7 @@ p {
   align-items: start;
 }
 
-/* Skills */
+/* Skills: icons keep their brand colours in both themes */
 .skills-content {
   min-width: 0;
 }
@@ -966,8 +1086,6 @@ p {
 
 .skill-tile {
   height: 76px;
-  border: 1px solid var(--color-rule);
-  background: var(--color-surface);
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
@@ -978,12 +1096,16 @@ p {
   font-size: 11.5px;
   color: var(--color-muted);
   text-align: center;
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
 }
 
-.skill-tile svg {
+.skill-tile svg,
+.skill-tile img {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
+  filter: none;
+  opacity: 1;
 }
 
 .skills-toggle-wrap {
@@ -991,19 +1113,16 @@ p {
 }
 
 .skills-toggle-btn {
-  background: transparent;
-  border: 1px solid var(--color-rule);
   border-radius: var(--radius-pill);
   padding: var(--space-xs) var(--space-md);
   min-height: 44px;
   font-size: 12.5px;
   color: var(--color-muted);
-  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
 }
 
 .skills-toggle-btn:hover {
   color: var(--color-ink);
-  border-color: var(--color-rule-strong);
 }
 
 .skills-all-groups {
@@ -1034,7 +1153,9 @@ p {
   margin: 0;
 }
 
-/* Blogs */
+/* =========================================================
+   BLOGS
+   ========================================================= */
 .blogs-list {
   display: flex;
   flex-direction: column;
@@ -1043,16 +1164,9 @@ p {
 }
 
 .blog-card {
-  border: 1px solid var(--color-rule);
-  background: var(--color-surface);
   border-radius: var(--radius-lg);
   padding: var(--space-lg);
   transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
-}
-
-.blog-card:hover {
-  border-color: var(--color-rule-strong);
-  background: var(--color-surface-hover);
 }
 
 .blog-card-meta {
@@ -1078,7 +1192,7 @@ p {
 
 .blog-card-title {
   margin: 0 0 var(--space-xs);
-  font-size: 18px;
+  font-size: 1.05rem;
   line-height: 1.35;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -1147,7 +1261,66 @@ p {
   transform: translateX(3px);
 }
 
-/* Timeline / My Journey */
+.blog-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.blog-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0.4rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.blog-toggle-arrow {
+  display: flex;
+  transition: transform 0.25s ease;
+}
+
+.blog-toggle-arrow.is-expanded {
+  transform: rotate(0deg);
+}
+
+.blog-toggle-arrow:not(.is-expanded) {
+  transform: rotate(-90deg);
+}
+
+.blog-toggle-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.blog-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.blog-reference-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.blog-reference-link:hover {
+  color: var(--color-ink);
+}
+
+/* =========================================================
+   TIMELINE / MY JOURNEY
+   ========================================================= */
 .timeline-list {
   list-style: none;
   margin: 0;
@@ -1162,7 +1335,7 @@ p {
   top: 8px;
   bottom: 24px;
   width: 1px;
-  background: var(--color-rule);
+  background: var(--color-rule-strong);
 }
 
 .timeline-list li {
@@ -1187,6 +1360,7 @@ p {
   height: 9px;
   border-radius: 50%;
   background: var(--color-ink);
+  box-shadow: 0 0 0 4px var(--color-paper);
 }
 
 .timeline-when {
@@ -1226,27 +1400,28 @@ p {
   border-bottom-color: var(--color-ink);
 }
 
-/* Contributions / Open Source */
+/* =========================================================
+   CONTRIBUTIONS / OPEN SOURCE
+   Desktop: same 260px label column + fluid content column as Skills and
+   Journey, with the stats box and GitHub card stacked in the content column.
+   ========================================================= */
 .contrib-section {
   display: grid;
-  grid-template-columns: minmax(0, 220px) minmax(0, 1fr) minmax(0, 340px);
-  gap: var(--space-xl);
-  align-items: center;
+  gap: var(--space-lg);
 }
 
 .contrib-copy p {
   font-size: 13px;
   color: var(--color-muted);
   margin: 0 0 var(--space-md);
-  max-width: 28ch;
+  max-width: 34ch;
   line-height: 1.55;
 }
 
 .contrib-box {
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
 }
 
 .contrib-stats {
@@ -1261,7 +1436,7 @@ p {
 
 .contrib-stats b {
   display: block;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
@@ -1275,16 +1450,16 @@ p {
 .contrib-prs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-sm);
+  gap: var(--space-md);
   border-top: 1px solid var(--color-rule);
-  margin-top: var(--space-sm);
-  padding-top: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
   font-size: 12px;
 }
 
 .contrib-pr-title {
   display: block;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--color-ink);
 }
@@ -1316,7 +1491,32 @@ p {
   height: 12px;
 }
 
-/* Let's Connect */
+@media (min-width: 861px) {
+  .contrib-section {
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: var(--space-md) var(--space-xl);
+    align-items: start;
+  }
+
+  .contrib-copy {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .contrib-box {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .contrib-section .github-stats-card {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* =========================================================
+   LET'S CONNECT
+   ========================================================= */
 .connect-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -1330,27 +1530,32 @@ p {
   line-height: 1.5;
 }
 
-
-/* Cinematic image above footer */
+/* =========================================================
+   FOOTER
+   ========================================================= */
 .footer-hills {
   height: 160px;
   background-image:
-    linear-gradient(
-      to bottom,
-      transparent 20%,
-      var(--color-silhouette) 100%
-    ),
+    linear-gradient(to bottom, transparent 20%, var(--color-silhouette) 100%),
     url("/images/footer-night.png");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center 60%;
   opacity: 0.85;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
 }
 
-/* Footer */
+:root[data-theme="light"] .footer-hills {
+  opacity: 0.45;
+}
+
 .site-footer {
-  border-top: 1px solid var(--color-rule);
+  border-top: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   padding: var(--space-lg) 0;
   font-size: 12px;
   color: var(--color-muted);
@@ -1383,8 +1588,9 @@ p {
   color: var(--color-muted);
 }
 
-
-/* Subpages (/projects and /contact) */
+/* =========================================================
+   SUBPAGES (/projects and /contact)
+   ========================================================= */
 .subpage-main {
   min-height: calc(100svh - 190px);
   padding: var(--space-xl) 0 var(--space-3xl);
@@ -1434,16 +1640,9 @@ p {
 .archive-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-rule);
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
   overflow: hidden;
   transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
-}
-
-.archive-card:hover {
-  border-color: var(--color-rule-strong);
-  background: var(--color-surface-hover);
 }
 
 .archive-card-img {
@@ -1451,7 +1650,7 @@ p {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-bottom: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--glass-border);
   background: var(--color-paper-2);
 }
 
@@ -1499,7 +1698,7 @@ p {
   border-top: 1px solid var(--color-rule);
 }
 
-/* Contact Page Form */
+/* Contact page */
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
@@ -1509,9 +1708,7 @@ p {
 }
 
 .contact-meta-card {
-  border: 1px solid var(--color-rule);
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
   padding: var(--space-lg);
   display: grid;
   gap: var(--space-md);
@@ -1524,9 +1721,7 @@ p {
 }
 
 .contact-form-card {
-  border: 1px solid var(--color-rule);
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
   padding: var(--space-lg);
 }
 
@@ -1557,9 +1752,9 @@ p {
   width: 100%;
   min-height: 44px;
   padding: var(--space-sm) var(--space-md);
-  border: 1px solid var(--color-muted);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 42%, transparent);
   border-radius: var(--radius-sm);
-  background: var(--color-paper);
+  background: var(--glass-input-bg);
   color: var(--color-ink);
   font: inherit;
   font-size: 15px;
@@ -1575,7 +1770,7 @@ p {
 
 .field-input:hover,
 .field-textarea:hover {
-  background: var(--color-paper-2);
+  background: var(--glass-bg-hover);
 }
 
 .field-input:focus-visible,
@@ -1613,7 +1808,108 @@ p {
   color: var(--color-success);
 }
 
-/* Responsive Breakpoints */
+/* =========================================================
+   PROFILE PICTURE TOGGLE
+   ========================================================= */
+.hero-photo-toggle {
+  position: absolute;
+  right: 9%;
+  bottom: 9%;
+  z-index: 10;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.hero-photo-toggle:hover {
+  transform: scale(1.08);
+}
+
+.hero-photo-toggle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.hero-photo-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   GITHUB STATS CARD
+   ========================================================= */
+.github-stats-card {
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.github-stats-image-link {
+  display: block;
+  padding: var(--space-md);
+}
+
+.github-stats-image-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: inset(1px);
+}
+
+.github-stats-profile-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 52px;
+  border-top: 1px solid var(--glass-border);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-muted);
+  font-size: 12.5px;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.github-stats-profile-link span:first-child {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.github-stats-profile-link span:nth-child(2) {
+  justify-self: end;
+  text-align: right;
+}
+
+.github-stats-profile-link svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-ink);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.github-stats-profile-link:hover {
+  color: var(--color-ink);
+}
+
+.github-stats-profile-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
 @media (max-width: 860px) {
   .site-nav {
     display: none;
@@ -1625,8 +1921,10 @@ p {
     flex-direction: column;
     gap: 0;
     padding: var(--space-xs) var(--gutter) var(--space-md);
-    background: var(--color-paper);
-    border-bottom: 1px solid var(--color-rule);
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    border-bottom: 1px solid var(--glass-border);
     font-size: 15px;
   }
 
@@ -1710,7 +2008,7 @@ p {
     min-height: 156px;
     max-height: 180px;
     border-right: 0;
-    border-bottom: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--glass-border);
     margin-bottom: var(--space-xs);
   }
 
@@ -1746,6 +2044,10 @@ p {
     flex-direction: column;
   }
 
+  .contrib-box {
+    padding: var(--space-md);
+  }
+
   .contrib-prs {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1769,173 +2071,3 @@ p {
   }
 }
 
-/* Profile picture toggle */
-.hero-photo-toggle {
-  position: absolute;
-  right: 9%;
-  bottom: 9%;
-  z-index: 10;
-
-  width: 50px;
-  height: 50px;
-  padding: 0;
-
-  display: grid;
-  place-items: center;
-
-  border: 1px solid var(--color-rule);
-  border-radius: 50%;
-  background: transparent;
-  overflow: hidden;
-
-  cursor: pointer;
-  pointer-events: auto;
-  transition: transform 180ms ease, background 180ms ease;
-}
-
-.hero-photo-toggle:hover {
-  transform: scale(1.08);
-}
-
-.hero-photo-toggle img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.hero-photo-toggle:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-
-.github-stats-card {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  overflow: hidden;
-  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
-}
-
-.github-stats-card:hover {
-  border-color: var(--color-rule-strong);
-  background: var(--color-surface-hover);
-}
-
-.github-stats-image-link {
-  display: block;
-  padding: var(--space-md);
-}
-
-.github-stats-image-link img {
-  display: block;
-  width: 100%;
-  height: auto;
-  clip-path: inset(1px);
-}
-
-.github-stats-profile-link {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 52px;
-  border-top: 1px solid var(--color-rule);
-  padding: var(--space-sm) var(--space-md);
-  color: var(--color-muted);
-  font-size: 12.5px;
-  transition: color var(--dur-short) var(--ease-out);
-}
-
-.github-stats-profile-link span:first-child {
-  color: var(--color-ink);
-  font-weight: 600;
-}
-
-.github-stats-profile-link span:nth-child(2) {
-  justify-self: end;
-  text-align: right;
-}
-
-.github-stats-profile-link svg {
-  width: 14px;
-  height: 14px;
-  color: var(--color-ink);
-  transition: transform var(--dur-short) var(--ease-out);
-}
-
-.github-stats-profile-link:hover {
-  color: var(--color-ink);
-}
-
-.github-stats-profile-link:hover svg {
-  transform: translateX(3px);
-}
-
-
-.blog-card-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.blog-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  padding: 0.4rem;
-  border: none;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-
-.blog-toggle-arrow {
-  display: flex;
-  transition: transform 0.25s ease;
-}
-
-.blog-toggle-arrow.is-expanded {
-  transform: rotate(0deg);
-}
-
-.blog-toggle-arrow:not(.is-expanded) {
-  transform: rotate(-90deg);
-}
-
-.blog-toggle-arrow svg {
-  width: 18px;
-  height: 18px;
-}
-
-.blog-toggle:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-
-/* Slightly smaller blog titles */
-.blog-card-title {
-  font-size: 1.05rem;
-}
-
-/* Article reference link */
-.blog-reference-link {
-  display: inline-block;
-  margin-top: 0.35rem;
-  font-size: 0.78rem;
-  color: var(--color-muted);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  transition: color 0.2s ease;
-}
-
-.blog-reference-link:hover {
-  color: var(--color-ink);
-}
