@@ -1,5 +1,6 @@
 import telemetryImage from "@/assets/project-telemetry.jpg";
 import labImage from "@/assets/project-lab.jpg";
+import SelfHeal from "@/assets/SelfHeal.jpg";
 import NutriScan from "@/assets/NutriScan.jpg" ;
 import boardImage from "@/assets/project-board.jpg";
 import philosopherImage from "@/assets/philosopher-ai.webp";
@@ -411,6 +412,16 @@ export const portfolio: PortfolioData = {
 
   projects: [
     {
+      title: "SelfHeal Agent",
+      description:
+        "Agentic recovery system for a simulated ticketing service. It detects checkouts that succeed without issuing tickets, asks an operator to approve risky fixes, and verifies recovery by rerunning the checkout.",
+      image: SelfHeal ,
+      tags: ["Python", "FastAPI", "LangGraph", "React", "Docker"],
+      categories: ["AI / ML"],
+      sourceHref: "https://github.com/adarshpatil-07/selfheal-agent",
+      featuredOrder: 1,
+    },
+    {
       title: "NutriScan",
       description:
         "AI-assisted food label scanner that reads nutrition labels with OCR and explains them in plain language, with scan history and a dietary profile.",
@@ -419,7 +430,7 @@ export const portfolio: PortfolioData = {
       categories: ["Full Stack"],
       href: "https://getnutriscan.vercel.app",
       sourceHref: "https://github.com/adarshpatil-07/NutriScan-An-AI-Assisted-Smart-Food-Label-Scanner",
-      featuredOrder: 1,
+      featuredOrder: 2,
     },
     {
       title: "AbsoluteCinema",
@@ -430,7 +441,7 @@ export const portfolio: PortfolioData = {
       categories: ["Full Stack"],
       href: "https://absolute-cinema-coral.vercel.app/",
       sourceHref: "https://github.com/adarshpatil-07/absolute-cinema",
-      featuredOrder: 4,
+      featuredOrder: 5,
     },
     {
       title: "Miyuki (美雪)",
@@ -441,7 +452,7 @@ export const portfolio: PortfolioData = {
       categories: ["Creative Frontend"],
       href: "https://miyuki-one.vercel.app/",
       sourceHref: "https://github.com/adarshpatil-07/miyuki",
-      featuredOrder: 2,
+      featuredOrder: 4,
     },
     {
       title: "RAG Document Q&A Chatbot",
