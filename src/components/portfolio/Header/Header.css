@@ -1,5 +1,7 @@
-/* Header.tsx */
 
+/* Header.css */
+
+/* Sticky header */
 .site-header {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
@@ -10,6 +12,7 @@
   backdrop-filter: blur(18px) saturate(160%);
 }
 
+/* Header layout */
 .site-header-bar {
   position: relative;
   display: flex;
@@ -18,28 +21,37 @@
   height: 60px;
 }
 
+/* Site logo */
 .site-logo {
-  font-size: 24px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
   line-height: 1;
+  color: var(--color-ink);
 }
 
+/* Desktop navigation */
 .site-nav {
   display: flex;
   gap: var(--space-xl);
-  font-size: 13px;
+  font-family: "Courier Prime", monospace;
+  font-size: 12px;
+  font-weight: 700;
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
 }
 
 .site-nav a {
+  font-family: "Courier Prime", monospace;
   color: var(--color-muted);
   padding: var(--space-xs) 0;
   border-bottom: 1px solid transparent;
   white-space: nowrap;
-  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+  transition:
+    color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out);
 }
 
 .site-nav a:hover,
@@ -51,12 +63,14 @@
   border-bottom-color: var(--color-ink);
 }
 
+/* Header controls */
 .site-tools {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
 }
 
+/* Icon buttons */
 .icon-btn {
   position: relative;
   width: 36px;
@@ -70,7 +84,10 @@
   box-shadow: var(--glass-highlight);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
 }
 
 .icon-btn:hover {
@@ -93,11 +110,12 @@
   height: 16px;
 }
 
-/* Must stay after .icon-btn so it hides on desktop */
+/* Mobile menu button */
 .menu-btn {
   display: none;
 }
 
+/* Theme icons */
 .theme-icon-moon {
   display: none;
 }
@@ -110,6 +128,7 @@
   display: block;
 }
 
+/* Tablet and mobile navigation */
 @media (max-width: 860px) {
   .site-nav {
     display: none;
@@ -125,7 +144,7 @@
     -webkit-backdrop-filter: blur(22px) saturate(160%);
     backdrop-filter: blur(22px) saturate(160%);
     border-bottom: 1px solid var(--glass-border);
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .site-nav.is-open {

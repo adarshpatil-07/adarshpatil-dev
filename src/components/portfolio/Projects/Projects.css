@@ -1,5 +1,9 @@
-/* Projects.tsx */
 
+/* Projects.css */
+
+/* Typography: Anton + Courier Prime */
+
+/* Projects heading */
 .projects-head {
   display: flex;
   align-items: center;
@@ -10,11 +14,15 @@
 .projects-head .section-label {
   flex: 1;
   margin: 0;
+  font-family: "Courier Prime", monospace;
+  font-weight: 700;
 }
 
+/* View all link */
 .view-all-link {
+  font-family: "Courier Prime", monospace;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
@@ -34,6 +42,7 @@
   height: 14px;
 }
 
+/* Filter chips */
 .filter-chips {
   display: flex;
   flex-wrap: wrap;
@@ -42,17 +51,23 @@
 }
 
 .chip-btn {
+  font-family: "Courier Prime", monospace;
   border-radius: var(--radius-pill);
   padding: 0 var(--space-md);
   min-height: 44px;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 700;
   color: var(--color-muted);
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
 }
 
 .chip-btn:hover {
@@ -72,6 +87,7 @@
   box-shadow: none;
 }
 
+/* Projects list */
 .projects-list {
   display: flex;
   flex-direction: column;
@@ -79,6 +95,7 @@
   margin: var(--space-md) 0 0;
 }
 
+/* Individual project row */
 .project-row {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr) auto;
@@ -93,7 +110,9 @@
   box-shadow: var(--glass-shadow), var(--glass-highlight);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+  transition:
+    border-color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
 }
 
 .project-row:hover {
@@ -101,6 +120,7 @@
   border-color: var(--glass-border-hover);
 }
 
+/* Project thumbnail */
 .project-thumb-wrap {
   align-self: stretch;
   min-height: 84px;
@@ -116,39 +136,52 @@
   object-fit: cover;
 }
 
+/* Project information */
 .project-row-body {
   padding: var(--space-sm) 0;
   min-width: 0;
 }
 
+/* Project title */
 .project-row-title {
   margin: 0 0 var(--space-2xs);
+  font-family: "Courier Prime", monospace;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.4;
   color: var(--color-ink);
 }
 
+/* Project description */
 .project-row-desc {
   margin: 0 0 var(--space-xs);
-  font-size: 12.5px;
+  font-family: "Courier Prime", monospace;
+  font-size: 12px;
+  font-weight: 400;
   color: var(--color-muted);
-  line-height: 1.45;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
 }
 
+/* Project technology tags */
 .project-row-tags {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-  font-size: 12px;
+  font-family: "Courier Prime", monospace;
+  font-size: 11.5px;
+  font-weight: 400;
   color: var(--color-muted);
 }
 
+/* Project actions */
 .project-row-actions {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
 }
 
+/* External link buttons */
 .ext-btn {
   position: relative;
   width: 32px;
@@ -162,7 +195,10 @@
   box-shadow: var(--glass-highlight);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  transition:
+    border-color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
 }
 
 .ext-btn:hover {
@@ -185,6 +221,7 @@
   height: 14px;
 }
 
+/* Archived projects */
 .archive-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -192,6 +229,7 @@
   margin-top: var(--space-lg);
 }
 
+/* Mobile */
 @media (max-width: 560px) {
   .project-row {
     grid-template-columns: minmax(0, 1fr) auto;
