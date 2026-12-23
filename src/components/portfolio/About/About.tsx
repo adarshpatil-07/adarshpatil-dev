@@ -2,7 +2,7 @@ import { portfolio } from "@/data/portfolio";
 import "./About.css";
 
 export function About() {
-  const { copy, about, location, status, projects, openSource } = portfolio;
+  const { copy, about, projects, openSource } = portfolio;
   const [lineOne, lineTwo] = copy.about.headingLines;
   const mergedPrs = openSource.filter((pr) => pr.mergeStatus === "Merged").length;
 
@@ -16,10 +16,6 @@ export function About() {
           {lineTwo}
         </p>
         <p className="about-summary">{copy.about.summary}</p>
-        <ul className="about-tags" aria-label={copy.about.tagsLabel}>
-          <li>{location}</li>
-          <li>{status}</li>
-        </ul>
       </div>
 
       <aside className="about-now" aria-labelledby="about-now-title">
@@ -36,12 +32,16 @@ export function About() {
         </dl>
         <ul className="about-stats">
           <li>
-            <strong>{projects.length}</strong>
+            <strong>{projects.length}+</strong>
             <span>{copy.about.statLabels.projects}</span>
           </li>
           <li>
-            <strong>{mergedPrs}</strong>
+            <strong>{mergedPrs}+</strong>
             <span>{copy.about.statLabels.mergedPrs}</span>
+          </li>
+          <li>
+            <strong>3+</strong>
+            <span>Hackathons Participated</span>
           </li>
         </ul>
       </aside>

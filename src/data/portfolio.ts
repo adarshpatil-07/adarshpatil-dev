@@ -76,7 +76,6 @@ export interface TimelineItem {
   when: string;
   title: string;
   organization: string;
-  location?: string;
   type: "Experience" | "Education" | "OpenSource";
   description?: string;
   includePRLinks?: boolean;
@@ -247,8 +246,6 @@ export interface PortfolioData {
   name: string;
   initials: string;
   role: string;
-  status: string;
-  location: string;
   email: string;
   resumeHref: string;
   profileImage: string;
@@ -273,8 +270,6 @@ export const portfolio: PortfolioData = {
   name: "Adarsh Patil",
   initials: "AP",
   role: "Computer Engineering Student",
-  status: "Available for Internships & Freelance Work",
-  location: "Nagpur, Maharashtra, India",
   email: "adarshpatil.tech07@gmail.com",
   resumeHref: resume,
   profileImage,
