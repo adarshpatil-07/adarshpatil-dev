@@ -1,4 +1,5 @@
 import { portfolio } from "@/data/portfolio";
+import "./Timeline.css";
 
 export function Timeline() {
   return (

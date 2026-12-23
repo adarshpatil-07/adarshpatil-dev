@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { portfolio } from "@/data/portfolio";
-import { ArrowRightIcon, SocialIcon } from "@/components/portfolio/SocialIcons";
+import { ArrowRightIcon, SocialIcon } from "@/components/portfolio/SocialIcons/SocialIcons";
+import "./Contact.css";
 
 export function Contact() {
   return (

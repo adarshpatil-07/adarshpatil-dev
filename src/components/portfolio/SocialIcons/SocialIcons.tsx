@@ -1,4 +1,5 @@
 import type { AboutFact, SkillIconKey, SocialLink } from "@/data/portfolio";
+import "./SocialIcons.css";
 
 export function SocialIcon({ type }: { type: SocialLink["type"] | "resume" }) {
   switch (type) {

@@ -1,5 +1,6 @@
 import { portfolio, type Project } from "@/data/portfolio";
-import { ArrowRightIcon } from "@/components/portfolio/SocialIcons";
+import { ArrowRightIcon } from "@/components/portfolio/SocialIcons/SocialIcons";
+import "./CompactProjectCard.css";
 
 export function CompactProjectCard({
   project,

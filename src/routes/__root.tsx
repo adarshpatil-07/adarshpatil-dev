@@ -11,7 +11,7 @@ import {
 import { type ReactNode } from "react";
 import { portfolio } from "@/data/portfolio";
 
-import appCss from "../styles.css?url";
+import appCss from "../global.css?url";
 
 const siteTitle = `${portfolio.name} | ${portfolio.role}`;
 const siteDescription = `${portfolio.name} is a ${portfolio.role.toLowerCase()} focused on full-stack development, AI/ML systems, and building practical real-world software.`;

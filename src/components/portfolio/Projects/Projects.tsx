@@ -1,7 +1,12 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { portfolio } from "@/data/portfolio";
-import { ArrowRightIcon, ExternalIcon, SocialIcon } from "@/components/portfolio/SocialIcons";
+import {
+  ArrowRightIcon,
+  ExternalIcon,
+  SocialIcon,
+} from "@/components/portfolio/SocialIcons/SocialIcons";
+import "./Projects.css";
 
 export function Projects() {
   const [activeCategory, setActiveCategory] = useState("All");

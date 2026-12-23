@@ -61,7 +61,7 @@ src/
 ├── router.tsx               # Router configuration
 ├── server.ts                # Server entry point
 ├── start.ts                 # Client entry point
-└── styles.css               # Global styles and theme variables
+└── global.css               # Global styles and theme variables
 ```
 
 ## Getting Started

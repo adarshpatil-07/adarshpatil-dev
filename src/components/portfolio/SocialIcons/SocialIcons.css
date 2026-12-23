@@ -1,0 +1,32 @@
+.socials-row {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.socials-row a {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--color-ink);
+  opacity: 0.85;
+  border-radius: var(--radius-md);
+  transition: opacity var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.socials-row a:hover {
+  opacity: 1;
+  background: var(--glass-bg-hover);
+}
+
+.socials-row a:active {
+  transform: translateY(1px);
+}
+
+.socials-row svg {
+  width: 19px;
+  height: 19px;
+}

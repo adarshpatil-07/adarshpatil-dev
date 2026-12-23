@@ -4,7 +4,8 @@ import { portfolio } from "@/data/portfolio";
 import {
   ArrowDownIcon,
   ArrowRightIcon,
-} from "@/components/portfolio/SocialIcons";
+} from "@/components/portfolio/SocialIcons/SocialIcons";
+import "./Blogs.css";
 
 export function Blogs() {
   const { blogs, copy } = portfolio;

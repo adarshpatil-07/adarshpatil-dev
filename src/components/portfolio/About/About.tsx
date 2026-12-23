@@ -1,4 +1,5 @@
 import { portfolio } from "@/data/portfolio";
+import "./About.css";
 
 export function About() {
   const { copy, about, location, status, projects, openSource } = portfolio;

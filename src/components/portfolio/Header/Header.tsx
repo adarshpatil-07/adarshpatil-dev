@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { portfolio } from "@/data/portfolio";
+import "./Header.css";
 
 type ThemeMode = "dark" | "light";
 

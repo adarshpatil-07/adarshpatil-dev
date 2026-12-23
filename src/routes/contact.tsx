@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ContactForm } from "@/components/portfolio/Contact";
-import { Footer } from "@/components/portfolio/Footer";
-import { Header } from "@/components/portfolio/Header";
-import { ArrowLeftIcon } from "@/components/portfolio/SocialIcons";
+import { ContactForm } from "@/components/portfolio/Contact/Contact";
+import { Footer } from "@/components/portfolio/Footer/Footer";
+import { Header } from "@/components/portfolio/Header/Header";
+import { ArrowLeftIcon } from "@/components/portfolio/SocialIcons/SocialIcons";
 import { portfolio } from "@/data/portfolio";
 
 export const Route = createFileRoute("/contact")({

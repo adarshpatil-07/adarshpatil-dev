@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { portfolio } from "@/data/portfolio";
-import { ArrowDownIcon, ArrowRightIcon, SocialIcon } from "@/components/portfolio/SocialIcons";
+import {
+  ArrowDownIcon,
+  ArrowRightIcon,
+  SocialIcon,
+} from "@/components/portfolio/SocialIcons/SocialIcons";
+import "./Hero.css";
 
 import profile1 from "@/assets/profile1.jpeg";
 import profile2 from "@/assets/profile2.gif";

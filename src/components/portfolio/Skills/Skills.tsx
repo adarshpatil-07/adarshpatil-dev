@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { portfolio } from "@/data/portfolio";
-import { SkillIcon } from "@/components/portfolio/SocialIcons";
+import { SkillIcon } from "@/components/portfolio/SocialIcons/SocialIcons";
+import "./Skills.css";
 
 export function Skills() {
   const [showAll, setShowAll] = useState(false);

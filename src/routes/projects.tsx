@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CompactProjectCard } from "@/components/portfolio/CompactProjectCard";
-import { Footer } from "@/components/portfolio/Footer";
-import { Header } from "@/components/portfolio/Header";
-import { ArrowLeftIcon } from "@/components/portfolio/SocialIcons";
+import { CompactProjectCard } from "@/components/portfolio/CompactProjectCard/CompactProjectCard";
+import { Footer } from "@/components/portfolio/Footer/Footer";
+import { Header } from "@/components/portfolio/Header/Header";
+import { ArrowLeftIcon } from "@/components/portfolio/SocialIcons/SocialIcons";
 import { portfolio } from "@/data/portfolio";
+import "@/components/portfolio/Projects/Projects.css";
 
 export const Route = createFileRoute("/projects")({
   head: () => {

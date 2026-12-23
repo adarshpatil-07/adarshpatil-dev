@@ -1,0 +1,220 @@
+/* About.tsx */
+
+.about-section {
+  --about-line: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.about-section::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  height: 80%;
+  pointer-events: none;
+  background: radial-gradient(closest-side ellipse at 62% 65%, var(--color-silhouette), transparent 95%);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+:root[data-theme="light"] .about-section::after {
+  opacity: 0.14;
+}
+
+.about-section > * {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.about-headline {
+  font-size: clamp(26px, 3.6vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: var(--space-sm) 0 var(--space-md);
+  font-weight: 600;
+}
+
+.about-summary {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-muted);
+  margin: 0;
+  max-width: 46ch;
+}
+
+.about-tags {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.about-tags li {
+  font-size: 12px;
+  color: var(--color-muted);
+  padding: 6px 12px;
+  border: 1px solid var(--about-line);
+  border-radius: 999px;
+}
+
+/* Glass panels */
+.about-now,
+.about-card,
+.about-tile {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+}
+
+.about-card,
+.about-tile {
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.about-card:hover,
+.about-tile:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+}
+
+.about-block-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin: 0 0 var(--space-md);
+}
+
+.about-now-list {
+  margin: 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.about-now-list > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: baseline;
+}
+
+.about-now-list dt {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.about-now-list dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-ink);
+}
+
+.about-stats {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: var(--space-md) 0 0;
+  border-top: 1px solid var(--about-line);
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.about-stats strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.about-stats span {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.about-do,
+.about-beyond {
+  grid-column: 1 / -1;
+}
+
+.about-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.about-card h4,
+.about-tile h4 {
+  margin: 0 0 var(--space-sm);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.about-card p,
+.about-tile p {
+  margin: 0 0 var(--space-md);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.about-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.about-chips li {
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border: 1px solid var(--about-line);
+  border-radius: 999px;
+  color: var(--color-ink);
+}
+
+.about-tile a {
+  font-size: 12.5px;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .about-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-card,
+  .about-tile {
+    transition: none;
+  }
+
+  .about-card:hover,
+  .about-tile:hover {
+    transform: none;
+  }
+}

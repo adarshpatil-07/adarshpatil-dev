@@ -1,5 +1,6 @@
 import { portfolio } from "@/data/portfolio";
-import { VisitorCount } from "@/components/portfolio/VisitorCount";
+import { VisitorCount } from "@/components/portfolio/VisitorCount/VisitorCount";
+import "./Footer.css";
 
 export function Footer() {
   return (
