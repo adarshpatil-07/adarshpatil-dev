@@ -95,50 +95,53 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-paper: #f7f5ed;
-  --color-paper-2: #efece1;
-  --color-paper-3: #e4e1d3;
-  --color-ink: #121210;
-  --color-ink-2: #2a2a27;
-  --color-muted: #55534b;
-  --color-faint: #77746a;
-  --color-rule: rgb(40 36 20 / 14%);
-  --color-rule-strong: rgb(40 36 20 / 30%);
-  --color-surface: rgb(255 255 255 / 50%);
-  --color-surface-hover: rgb(255 255 255 / 75%);
-  --color-btn: #121210;
-  --color-btn-hover: #2a2a27;
-  --color-btn-ink: #f7f5ed;
-  --color-focus: #121210;
-  --color-silhouette: #cfccbd;
-  --color-vignette: rgb(60 50 20 / 6%);
-  --color-header-bg: rgb(247 245 237 / 68%);
-  --color-error: #b91c1c;
-  --color-success: #15803d;
 
-  --glass-bg: rgb(255 255 255 / 52%);
-  --glass-bg-hover: rgb(255 255 255 / 76%);
-  --glass-bg-strong: rgb(250 248 241 / 90%);
-  --glass-input-bg: rgb(255 255 255 / 66%);
-  --glass-border: rgb(40 36 20 / 11%);
-  --glass-border-hover: rgb(40 36 20 / 26%);
-  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 95%);
-  --glass-shadow: 0 10px 28px -14px rgb(60 50 20 / 30%);
-  --glass-blur: blur(14px) saturate(170%);
+  --color-paper: #ffffff;
+  --color-paper-2: #fafafa;
+  --color-paper-3: #f4f4f5;
 
-  --paper-rule: rgb(70 115 190 / 15%);
-  --paper-margin: rgb(214 78 78 / 30%);
-  --paper-margin-x: max(14px, calc(50% - 530px));
-  --bg-image:
-    linear-gradient(90deg, transparent var(--paper-margin-x), var(--paper-margin) var(--paper-margin-x), var(--paper-margin) calc(var(--paper-margin-x) + 1.5px), transparent calc(var(--paper-margin-x) + 1.5px)),
-    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--paper-rule) 31px, var(--paper-rule) 32px),
-    radial-gradient(52% 46% at 96% 6%, rgb(120 165 255 / 15%), transparent 70%),
-    radial-gradient(50% 46% at 0% 96%, rgb(255 190 150 / 16%), transparent 70%);
-  --bg-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-  --bg-attach: scroll, scroll, fixed, fixed;
+  --color-ink: #18181b;
+  --color-ink-2: #27272a;
+  --color-muted: #71717a;
+  --color-faint: #a1a1aa;
 
-  --brand-next: #121210;
-  --brand-langchain: #3f3f46;
+  --color-rule: rgb(0 0 0 / 9%);
+  --color-rule-strong: rgb(0 0 0 / 17%);
+
+  --color-surface: rgb(0 0 0 / 2%);
+  --color-surface-hover: rgb(0 0 0 / 5%);
+
+  --color-btn: #18181b;
+  --color-btn-hover: #27272a;
+  --color-btn-ink: #ffffff;
+
+  --color-focus: #18181b;
+  --color-silhouette: #e4e4e7;
+  --color-vignette: rgb(0 0 0 / 3%);
+
+  --color-header-bg: rgb(255 255 255 / 80%);
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+
+  --glass-bg: rgb(255 255 255 / 75%);
+  --glass-bg-hover: rgb(255 255 255 / 95%);
+  --glass-bg-strong: rgb(255 255 255 / 96%);
+
+  --glass-input-bg: #ffffff;
+
+  --glass-border: rgb(0 0 0 / 8%);
+  --glass-border-hover: rgb(0 0 0 / 16%);
+
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 100%);
+  --glass-shadow: 0 8px 24px -12px rgb(0 0 0 / 15%);
+  --glass-blur: blur(14px) saturate(150%);
+
+  --bg-image: none;
+  --bg-size: 100% 100%;
+  --bg-attach: scroll;
+
+  --brand-next: #18181b;
+  --brand-langchain: #52525b;
   --brand-django: #0c4b33;
 }
 
