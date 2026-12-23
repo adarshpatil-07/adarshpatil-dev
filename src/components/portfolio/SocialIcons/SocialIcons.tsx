@@ -1,3 +1,4 @@
+
 import type { AboutFact, SkillIconKey, SocialLink } from "@/data/portfolio";
 import "./SocialIcons.css";
 
@@ -114,111 +115,27 @@ export function AboutFactIcon({ icon }: { icon: AboutFact["icon"] }) {
 }
 
 export function SkillIcon({ icon }: { icon: SkillIconKey }) {
-  switch (icon) {
-    case "react":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand-react)" strokeWidth="1.4" aria-hidden="true">
-          <circle cx="12" cy="12" r="2.1" fill="var(--brand-react)" stroke="none" />
-          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" />
-          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" />
-          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" />
-        </svg>
-      );
-    case "typescript":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="3" fill="var(--brand-ts)" />
-          <path
-            d="M7.5 11.2h5.2v1.6h-1.8V19H9.1v-6.2H7.5v-1.6zm6.7 6.3c.6.4 1.3.6 2 .6.9 0 1.4-.3 1.4-.9 0-.5-.4-.8-1.4-1.2-1.4-.5-2.2-1.1-2.2-2.4 0-1.4 1.1-2.4 2.9-2.4.9 0 1.6.2 2.2.5l-.5 1.4c-.5-.3-1.1-.4-1.7-.4-.8 0-1.2.3-1.2.8 0 .5.4.7 1.5 1.1 1.4.5 2.1 1.2 2.1 2.4 0 1.5-1.1 2.5-3.1 2.5-1 0-1.9-.2-2.5-.6l.5-1.4z"
-            fill="var(--brand-ts-ink)"
-          />
-        </svg>
-      );
-    case "nextjs":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--brand-next)" strokeWidth="1.6" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5" />
-          <path d="M8.5 16V8l7.8 10M15.5 8v4.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "tailwind":
-      return (
-        <svg viewBox="0 0 24 24" fill="var(--brand-tailwind)" aria-hidden="true">
-          <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35.98 1 2.12 2.15 4.6 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C15.62 7.15 14.48 6 12 6zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35.98 1 2.12 2.15 4.6 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C10.62 13.15 9.48 12 7 12z" />
-        </svg>
-      );
-    case "python":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M11.9 3c-4.2 0-3.9 1.8-3.9 1.8v1.9h4v.6H6.4S3.5 7 3.5 11.4s2.5 4.3 2.5 4.3h1.5v-2.1s-.1-2.5 2.5-2.5h4.2s2.4 0 2.4-2.3V5.4S17 3 11.9 3zm-2.3 1.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"
-            fill="var(--brand-python-blue)"
-          />
-          <path
-            d="M12.1 21c4.2 0 3.9-1.8 3.9-1.8v-1.9h-4v-.6h5.6s2.9.3 2.9-4.1-2.5-4.3-2.5-4.3h-1.5v2.1s.1 2.5-2.5 2.5H9.8s-2.4 0-2.4 2.3v3.4S7 21 12.1 21zm2.3-1.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"
-            fill="var(--brand-python-yellow)"
-          />
-        </svg>
-      );
-    case "fastapi":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5" fill="var(--brand-fastapi)" />
-          <path d="M13.2 5.5 7.5 13h4.2l-.9 5.5L16.5 11h-4.2l.9-5.5z" fill="var(--color-btn-ink)" />
-        </svg>
-      );
-    case "django":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="var(--brand-django)" />
-          <path
-            d="M10.4 6.5h2v8.4c-1 .2-1.8.3-2.6.3-2.5 0-3.8-1.1-3.8-3.3 0-2.1 1.4-3.4 3.6-3.4.3 0 .5 0 .8.1V6.5zm0 3.8c-.2-.1-.4-.1-.7-.1-1 0-1.6.6-1.6 1.7 0 1 .6 1.6 1.6 1.6.2 0 .4 0 .7-.1v-3.1zm4-3.8h2v2h-2v-2zm0 3.1h2v5.3c0 1.8-.4 2.7-1.9 3.4l-1.5-.7c1-.5 1.4-1.2 1.4-2.5V9.6z"
-            fill="var(--color-ink)"
-          />
-        </svg>
-      );
-    case "postgresql":
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--brand-postgres)"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <ellipse cx="12" cy="6.5" rx="7" ry="3" />
-          <path d="M5 6.5v11c0 1.66 3.13 3 7 3s7-1.34 7-3v-11" />
-          <path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3" />
-        </svg>
-      );
-    case "mongodb":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M12 2.5c2.8 3.6 5.2 6.8 5.2 10.6 0 3.2-2 5.6-4.5 6.6l-.7 2-.7-2c-2.5-1-4.5-3.4-4.5-6.6C6.8 9.3 9.2 6.1 12 2.5z"
-            fill="var(--brand-mongo)"
-          />
-          <path d="M12 5v14.5" stroke="var(--color-paper)" strokeWidth="1.2" />
-        </svg>
-      );
-    case "langchain":
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--brand-langchain)"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-        </svg>
-      );
-  }
+  const iconMap: Record<SkillIconKey, string> = {
+    react: "react",
+    typescript: "ts",
+    nextjs: "nextjs",
+    tailwind: "tailwind",
+    python: "python",
+    fastapi: "fastapi",
+    django: "django",
+    postgresql: "postgres",
+    mongodb: "mongodb",
+    langchain: "langchain",
+  };
+
+  return (
+    <img
+      src={`https://skillicons.dev/icons?i=${iconMap[icon]}&theme=dark`}
+      alt={icon}
+      className="skill-icon"
+      loading="lazy"
+    />
+  );
 }
 
 export function ArrowRightIcon() {

@@ -1,3 +1,4 @@
+
 .socials-row {
   display: flex;
   gap: var(--space-xs);
@@ -12,7 +13,8 @@
   color: var(--color-ink);
   opacity: 0.85;
   border-radius: var(--radius-md);
-  transition: opacity var(--dur-short) var(--ease-out),
+  transition:
+    opacity var(--dur-short) var(--ease-out),
     background-color var(--dur-short) var(--ease-out),
     transform var(--dur-micro) var(--ease-out);
 }
@@ -26,7 +28,17 @@
   transform: translateY(1px);
 }
 
+/* Social and About icons */
 .socials-row svg {
   width: 19px;
   height: 19px;
+}
+
+/* Technology skill icons */
+.skill-icon {
+  width: 32px;
+  height: 32px;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
 }
