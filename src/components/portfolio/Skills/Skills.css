@@ -1,30 +1,76 @@
 
 /* Skills.css */
 
-/* Typography: Courier Prime */
+/* Section */
+
+.skills-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  color: var(--foreground, inherit);
+}
+
+/* Heading */
+
+.skills-heading {
+  margin-bottom: 19px;
+}
+
+.skills-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skills-eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.skills-subtitle {
+  max-width: 650px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
 
 /* Skills content */
+
 .skills-content {
   min-width: 0;
 }
 
 /* Skills grid */
+
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-sm);
+  gap: 9px;
 }
 
 /* Individual skill tiles */
+
 .skill-tile {
-  height: 76px;
+  min-width: 0;
+  min-height: 72px;
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-xs);
-  padding: var(--space-xs);
+  gap: 7px;
+  padding: 9px 5px;
 
   font-family: "Courier Prime", monospace;
   font-size: 11.5px;
@@ -49,7 +95,8 @@
   border-color: var(--glass-border-hover);
 }
 
-/* Icons keep their original brand colours */
+/* Icons */
+
 .skill-tile svg,
 .skill-tile img {
   width: 22px;
@@ -60,25 +107,27 @@
 }
 
 /* Skills toggle */
+
 .skills-toggle-wrap {
-  margin-top: var(--space-md);
+  margin-top: 13px;
 }
 
 .skills-toggle-btn {
   font-family: "Courier Prime", monospace;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
 
   border-radius: var(--radius-pill);
-  padding: var(--space-xs) var(--space-md);
-  min-height: 44px;
+  padding: 6px 13px;
+  min-height: 36px;
   color: var(--color-muted);
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
+  cursor: pointer;
 
   transition:
     color var(--dur-short) var(--ease-out),
@@ -92,20 +141,27 @@
   border-color: var(--glass-border-hover);
 }
 
-/* Expanded skills section */
+.skills-toggle-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Expanded skills */
+
 .skills-all-groups {
-  margin-top: var(--space-md);
+  margin-top: 14px;
   border-top: 1px solid var(--color-rule);
-  padding-top: var(--space-md);
+  padding-top: 13px;
   display: grid;
-  gap: var(--space-sm);
+  gap: 10px;
 }
 
 /* Skill group rows */
+
 .skills-group-row {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
-  gap: var(--space-sm);
+  gap: 10px;
   align-items: baseline;
 
   font-family: "Courier Prime", monospace;
@@ -114,6 +170,7 @@
 }
 
 /* Group headings */
+
 .skills-group-title {
   font-family: "Courier Prime", monospace;
   color: var(--color-ink);
@@ -123,21 +180,83 @@
 }
 
 /* Group descriptions */
+
 .skills-group-items {
   font-family: "Courier Prime", monospace;
   font-weight: 400;
   color: var(--color-muted);
   margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Tablet */
+
+@media (max-width: 760px) {
+  .skills-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .skill-tile {
+    min-height: 68px;
+  }
 }
 
 /* Mobile */
+
 @media (max-width: 560px) {
+  .skills-heading {
+    margin-bottom: 15px;
+  }
+
+  .skills-subtitle {
+    font-size: 12px;
+  }
+
   .skills-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .skill-tile {
+    min-height: 65px;
+    gap: 6px;
+    padding: 8px 4px;
+    font-size: 10.5px;
+  }
+
+  .skill-tile svg,
+  .skill-tile img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .skills-toggle-wrap {
+    margin-top: 11px;
   }
 
   .skills-group-row {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2xs);
+    gap: 2px;
+    font-size: 11.5px;
+  }
+
+  .skills-group-title {
+    font-size: 11.5px;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 360px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-tile,
+  .skills-toggle-btn {
+    transition: none;
   }
 }

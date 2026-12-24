@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { portfolio } from "@/data/portfolio";
 import { SkillIcon } from "@/components/portfolio/SocialIcons/SocialIcons";
@@ -7,10 +8,15 @@ export function Skills() {
   const [showAll, setShowAll] = useState(false);
 
   return (
-    <section className="section-band split-section" id="skills">
-      <div>
-        <h2 className="section-label">{portfolio.copy.skills.title}</h2>
-        <p className="section-sub">{portfolio.copy.skills.subtitle}</p>
+    <section className="section-band skills-section" id="skills">
+      <div className="skills-heading">
+        <div className="skills-eyebrow">
+          {portfolio.copy.skills.title}
+        </div>
+
+        <p className="skills-subtitle">
+          {portfolio.copy.skills.subtitle}
+        </p>
       </div>
 
       <div className="skills-content">
@@ -30,7 +36,9 @@ export function Skills() {
             aria-expanded={showAll}
             onClick={() => setShowAll((value) => !value)}
           >
-            {showAll ? portfolio.copy.skills.hideAllLabel : portfolio.copy.skills.showAllLabel}
+            {showAll
+              ? portfolio.copy.skills.hideAllLabel
+              : portfolio.copy.skills.showAllLabel}
           </button>
         </div>
 
@@ -39,7 +47,9 @@ export function Skills() {
             {portfolio.skills.map((group) => (
               <div className="skills-group-row" key={group.title}>
                 <h3 className="skills-group-title">{group.title}</h3>
-                <p className="skills-group-items">{group.skills.join(", ")}</p>
+                <p className="skills-group-items">
+                  {group.skills.join(", ")}
+                </p>
               </div>
             ))}
           </div>
@@ -48,3 +58,5 @@ export function Skills() {
     </section>
   );
 }
+
+export default Skills;

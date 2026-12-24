@@ -13,10 +13,16 @@ export function Timeline() {
         {portfolio.timeline.map((item) => (
           <li key={item.title}>
             <span className="timeline-when">{item.when}</span>
+
             <div>
               <h3 className="timeline-title">{item.title}</h3>
+
               <p className="timeline-org">{item.organization}</p>
-              {item.description ? <p className="timeline-org">{item.description}</p> : null}
+
+              {item.description ? (
+                <p className="timeline-org">{item.description}</p>
+              ) : null}
+
               {item.includePRLinks && portfolio.openSource.length > 0 ? (
                 <div className="timeline-prs">
                   {portfolio.openSource.map((pr) => (
@@ -38,3 +44,5 @@ export function Timeline() {
     </section>
   );
 }
+
+export default Timeline;

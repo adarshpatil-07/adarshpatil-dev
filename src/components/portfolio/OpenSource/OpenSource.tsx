@@ -5,10 +5,14 @@ import { ArrowRightIcon } from "@/components/portfolio/SocialIcons/SocialIcons";
 import "./OpenSource.css";
 
 export function OpenSource() {
-  const mergedPrCount = portfolio.openSource.length;
+  const mergedPrCount = portfolio.openSource.filter(
+    (item) => item.mergeStatus === "Merged"
+  ).length;
+
   const repoCount = new Set(
     portfolio.openSource.map((item) => item.repoName)
   ).size;
+
   const projectCount = portfolio.projects.length;
 
   // First PR expanded by default
@@ -56,9 +60,7 @@ export function OpenSource() {
           <span>Open Source Contributions</span>
         </div>
 
-        <h2 className="os-title">
-          Building in the open.
-        </h2>
+        <h2 className="os-title">Building in the open.</h2>
 
         <p className="os-subtitle">
           {portfolio.copy.openSource.description}
@@ -79,13 +81,9 @@ export function OpenSource() {
       <div className="os-stats">
         {stats.map((stat) => (
           <div className="os-stat" key={stat.label}>
-            <span className="os-stat-number">
-              {String(stat.value).padStart(2, "0")} +
-            </span>
+            <span className="os-stat-number">{stat.value}+</span>
 
-            <span className="os-stat-label">
-              {stat.label}
-            </span>
+            <span className="os-stat-label">{stat.label}</span>
           </div>
         ))}
       </div>
@@ -97,21 +95,20 @@ export function OpenSource() {
         </h3>
 
         <div className="os-pr-list">
-          {portfolio.openSource.map((pr) => {
+          {portfolio.openSource.map((pr, index) => {
             const isExpanded = expandedPrs.has(pr.href);
+            const detailsId = `os-pr-details-${index}`;
 
             return (
               <article className="os-pr" key={pr.href}>
                 {/* Always visible header */}
                 <div className="os-pr-header">
                   <div className="os-pr-heading">
-                    <h4 className="os-pr-repo">
-                      {pr.repoName}
-                    </h4>
+                    <h4 className="os-pr-repo">{pr.repoName}</h4>
 
-                    <span className="os-merged">
-                      Merged
-                    </span>
+                    {pr.mergeStatus === "Merged" && (
+                      <span className="os-merged">Merged</span>
+                    )}
                   </div>
 
                   <button
@@ -119,6 +116,7 @@ export function OpenSource() {
                     className="os-toggle"
                     onClick={() => togglePr(pr.href)}
                     aria-expanded={isExpanded}
+                    aria-controls={detailsId}
                     aria-label={
                       isExpanded
                         ? `Hide details for ${pr.repoName}`
@@ -144,9 +142,11 @@ export function OpenSource() {
 
                 {/* Expandable details */}
                 <div
+                  id={detailsId}
                   className={`os-pr-details ${
                     isExpanded ? "is-expanded" : "is-collapsed"
                   }`}
+                  hidden={!isExpanded}
                 >
                   <p className="os-pr-description">
                     {pr.contribution}
@@ -159,10 +159,7 @@ export function OpenSource() {
                     PR #{pr.prNumber}
                   </span>
 
-                  <span
-                    className="os-pr-divider"
-                    aria-hidden="true"
-                  />
+                  <span className="os-pr-divider" aria-hidden="true" />
 
                   <a
                     className="os-pr-link"
@@ -197,3 +194,5 @@ export function OpenSource() {
     </section>
   );
 }
+
+export default OpenSource;

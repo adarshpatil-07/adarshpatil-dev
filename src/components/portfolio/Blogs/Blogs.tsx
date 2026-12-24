@@ -22,25 +22,26 @@ export function Blogs() {
   };
 
   return (
-    <section className="section-band split-section blog-section" id="blogs">
-      <div>
-        <h2 className="section-label">{copy.blogs.title}</h2>
-        <p className="section-sub">{copy.blogs.subtitle}</p>
+    <section className="section-band blog-section" id="blogs">
+      <div className="blog-heading">
+        <div className="blog-eyebrow">{copy.blogs.title}</div>
+        <p className="blog-subtitle">{copy.blogs.subtitle}</p>
       </div>
 
-      <div className="blogs-list">
+      <div className="blogs-list" aria-label={copy.blogs.title}>
         {blogs.map((blog, index) => {
           const isExpanded = expandedBlogs.includes(index);
+          const detailsId = `blog-details-${index}`;
 
           return (
-            <article className="blog-card" key={blog.href}>
-              <div className="blog-card-meta">
+            <article className="blog-entry" key={blog.href}>
+              <div className="blog-entry-meta">
                 <span className="blog-platform">{blog.platform}</span>
                 <time>{blog.date}</time>
               </div>
 
-              <div className="blog-card-heading">
-                <h3 className="blog-card-title">
+              <div className="blog-entry-heading">
+                <h3 className="blog-entry-title">
                   <a
                     href={blog.href}
                     target="_blank"
@@ -55,6 +56,7 @@ export function Blogs() {
                   className="blog-toggle"
                   onClick={() => toggleBlog(index)}
                   aria-expanded={isExpanded}
+                  aria-controls={detailsId}
                   aria-label={`${isExpanded ? "Hide" : "Show"} details for ${blog.title}`}
                 >
                   <span
@@ -65,19 +67,19 @@ export function Blogs() {
                 </button>
               </div>
 
-              {isExpanded && (
-                <>
-                  <p className="blog-card-desc">{blog.description}</p>
+              <div id={detailsId} hidden={!isExpanded}>
+                <p className="blog-entry-description">
+                  {blog.description}
+                </p>
 
-                  <ul className="blog-tags" aria-label={copy.blogs.tagsLabel}>
-                    {blog.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
+                <ul className="blog-tags" aria-label={copy.blogs.tagsLabel}>
+                  {blog.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </div>
 
-              <div className="blog-card-footer">
+              <div className="blog-entry-footer">
                 <a
                   className="blog-read-link"
                   href={blog.href}
