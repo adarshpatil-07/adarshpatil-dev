@@ -65,7 +65,7 @@
   --brand-mongo: #10aa50;
   --brand-langchain: #a1a1aa;
 
-  /* Original spacing scale */
+  /* Original spacing scale - mobile and tablet */
   --space-3xs: 2px;
   --space-2xs: 4px;
   --space-xs: 8px;
@@ -98,17 +98,16 @@
 
 /* Desktop-only compact spacing */
 @media (min-width: 861px) {
-  :root,
-  :root[data-theme="dark"] {
+  :root {
     --space-3xs: 2px;
     --space-2xs: 3px;
-    --space-xs: 5px;
-    --space-sm: 8px;
-    --space-md: 11px;
-    --space-lg: 16px;
-    --space-xl: 22px;
-    --space-2xl: 34px;
-    --space-3xl: 46px;
+    --space-xs: 4px;
+    --space-sm: 6px;
+    --space-md: 9px;
+    --space-lg: 13px;
+    --space-xl: 18px;
+    --space-2xl: 28px;
+    --space-3xl: 38px;
   }
 }
 
@@ -410,6 +409,17 @@ p {
   color: var(--color-muted);
   max-width: 56ch;
   margin: 0 0 var(--space-lg);
+}
+
+/* Desktop-only section and component spacing */
+@media (min-width: 861px) {
+  .section-band {
+    padding: 38px 0;
+  }
+
+  .split-section {
+    gap: var(--space-md);
+  }
 }
 
 @media (max-width: 860px) {
