@@ -507,6 +507,18 @@ export const portfolio: PortfolioData = {
       isDemo: false,
     },
     {
+      title: "Search input accessibility improvements",
+      repoName: "GitCompare",
+      prNumber: 68,
+      mergeStatus: "Merged",
+      description:
+      "Added accessible labels to all five search inputs, descriptive clear-button labels, and visible keyboard focus indicators.",
+      contribution: "Search input accessibility improvements",
+      technologies: ["React", "TypeScript", "ARIA", "Tailwind CSS", "Git", "GitHub"],
+      href: "https://github.com/Kuldeeep18/gitcompare/pull/68",
+      isDemo: false,
+    },
+    {
       title: "Japanese fact & Kansai dialect entry",
       repoName: "KanaDojo",
       prNumber: 34256,
