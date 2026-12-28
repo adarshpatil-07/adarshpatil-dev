@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { charSet: "utf-8" },
         { name: "msvalidate.01", content: "0F5AE0231A8D6D3E4CD017753CB91FBB" },
         { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-        { name: "theme-color", content: "#070708" },
+        { name: "theme-color", content: "#111111" },
         { title: siteTitle },
         { name: "description", content: siteDescription },
         { property: "og:type", content: "website" },

@@ -1,39 +1,19 @@
-
 /* About.css */
+/* Editorial, text-first layout · Pitch-black theme */
 
-/* Typography inherited from Hero.css:
-   Anton + Courier Prime + Playfair Display
-*/
+/* =========================================
+   MAIN LAYOUT
+========================================= */
 
 .about-section {
-  --about-line: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  --about-line: var(--color-rule);
+  --about-accent: #a3e635;
 
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  display: flex;
+  flex-direction: column;
   gap: var(--space-2xl);
-  align-items: start;
-}
-
-.about-section::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 48%;
-  height: 80%;
-  pointer-events: none;
-  background: radial-gradient(
-    closest-side ellipse at 62% 65%,
-    var(--color-silhouette),
-    transparent 95%
-  );
-  opacity: 0.3;
-  z-index: 0;
-}
-
-:root[data-theme="light"] .about-section::after {
-  opacity: 0.14;
+  align-items: stretch;
 }
 
 .about-section > * {
@@ -41,10 +21,24 @@
   z-index: var(--z-base);
 }
 
-/* Main headline */
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+
+.about-intro-content {
+  min-width: 0;
+}
+
 .about-headline {
   font-family: "Anton", Impact, sans-serif;
-  font-size: clamp(34px, 4.2vw, 48px);
+  font-size: clamp(36px, 4.5vw, 52px);
   line-height: 1.08;
   letter-spacing: 0.005em;
   margin: var(--space-sm) 0 var(--space-md);
@@ -52,239 +46,422 @@
   color: var(--color-ink);
 }
 
-/* About description */
 .about-summary {
   font-family: "Courier Prime", monospace;
   font-size: 14px;
-  line-height: 1.75;
+  line-height: 1.8;
   font-weight: 400;
   letter-spacing: -0.025em;
   color: var(--color-muted);
   margin: 0;
-  max-width: 52ch;
+  max-width: 55ch;
 }
 
-/* Tags */
-.about-tags {
-  list-style: none;
-  margin: var(--space-lg) 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
+/* =========================================
+   CURRENTLY
+========================================= */
+
+.about-now {
+  min-width: 0;
+  padding-left: var(--space-xl);
+  border-left: 1px solid var(--about-line);
 }
 
-.about-tags li {
-  font-family: "Courier Prime", monospace;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--color-muted);
-  padding: 6px 12px;
-  border: 1px solid var(--about-line);
-  border-radius: 999px;
-}
-
-/* Glass panels */
-.about-now,
-.about-card,
-.about-tile {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border-radius: var(--radius-xl);
-  padding: var(--space-lg);
-}
-
-.about-card,
-.about-tile {
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.about-card:hover,
-.about-tile:hover {
-  background: var(--glass-bg-hover);
-  border-color: var(--glass-border-hover);
-  transform: translateY(-2px);
-}
-
-/* Small section headings */
 .about-block-title {
   font-family: "Courier Prime", monospace;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-muted);
-  margin: 0 0 var(--space-md);
+  margin: 0 0 var(--space-lg);
 }
 
-/* Currently doing */
 .about-now-list {
   margin: 0;
+  padding: 0;
   display: grid;
   gap: var(--space-md);
 }
 
-.about-now-list > div {
+.about-now-item {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 88px minmax(0, 1fr);
   gap: var(--space-sm);
   align-items: baseline;
 }
 
 .about-now-list dt {
   font-family: "Courier Prime", monospace;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.045em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--color-faint);
 }
 
 .about-now-list dd {
   margin: 0;
   font-family: "Courier Prime", monospace;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--color-ink);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--color-ink-2);
+  overflow-wrap: anywhere;
 }
 
-/* Stats */
+/* =========================================
+   STATISTICS
+========================================= */
+
 .about-stats {
   list-style: none;
-  margin: var(--space-lg) 0 0;
-  padding: var(--space-md) 0 0;
+  margin: 0;
+  padding: var(--space-lg) 0;
   border-top: 1px solid var(--about-line);
-  display: flex;
-  gap: var(--space-xl);
+  border-bottom: 1px solid var(--about-line);
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
 }
 
-.about-stats strong {
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 var(--space-lg);
+}
+
+.about-stat:first-child {
+  padding-left: 0;
+}
+
+.about-stat:not(:last-child) {
+  border-right: 1px solid var(--about-line);
+}
+
+.about-stat strong {
   display: block;
   font-family: "Anton", Impact, sans-serif;
-  font-size: 34px;
+  font-size: clamp(30px, 3.5vw, 42px);
   font-weight: 400;
+  line-height: 1.1;
   letter-spacing: 0;
   color: var(--color-ink);
 }
 
-.about-stats span {
+.about-stat span {
   font-family: "Courier Prime", monospace;
-  font-size: 11px;
+  font-size: 10px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }
 
-/* Full-width sections */
+/* =========================================
+   SUBSECTION HEADINGS
+========================================= */
+
 .about-do,
 .about-beyond {
-  grid-column: 1 / -1;
+  min-width: 0;
 }
 
-/* Cards grid */
-.about-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+.about-subsection-heading {
+  display: flex;
+  align-items: center;
   gap: var(--space-md);
+  margin-bottom: var(--space-md);
 }
 
-/* Card headings */
-.about-card h4,
-.about-tile h4 {
-  margin: 0 0 var(--space-sm);
-  font-family: "Courier Prime", monospace;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--color-ink);
+.about-subsection-heading .about-block-title {
+  margin: 0;
 }
 
-/* Card descriptions */
-.about-card p,
-.about-tile p {
-  margin: 0 0 var(--space-md);
-  font-family: "Courier Prime", monospace;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.7;
-  letter-spacing: -0.02em;
-  color: var(--color-muted);
-}
+/* =========================================
+   FOCUS AREAS
+========================================= */
 
-/* Technology chips */
-.about-chips {
+.about-focus-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
 }
 
-.about-chips li {
-  font-family: "Courier Prime", monospace;
-  font-size: 11px;
-  font-weight: 400;
-  padding: 3px 10px;
-  border: 1px solid var(--about-line);
-  border-radius: 999px;
-  color: var(--color-ink);
+.about-focus-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+
+  padding: var(--space-lg) 0;
+  border-top: 1px solid var(--about-line);
 }
 
-/* Links */
-.about-tile a {
+.about-focus-item:last-child {
+  border-bottom: 1px solid var(--about-line);
+}
+
+.about-item-number {
+  display: block;
+  padding-top: 2px;
+
   font-family: "Courier Prime", monospace;
   font-size: 12px;
   font-weight: 700;
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  letter-spacing: 0.04em;
+  color: var(--about-accent);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Tablet */
+.about-focus-content,
+.about-interest-content {
+  min-width: 0;
+}
+
+.about-focus-content h4,
+.about-interest-content h4 {
+  margin: 0 0 var(--space-xs);
+
+  font-family: "Courier Prime", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.about-focus-content p,
+.about-interest-content p {
+  margin: 0;
+
+  font-family: "Courier Prime", monospace;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: -0.02em;
+  color: var(--color-muted);
+  max-width: 75ch;
+}
+
+/* =========================================
+   INLINE TECHNOLOGY TAGS
+========================================= */
+
+.about-chips {
+  list-style: none;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+}
+
+.about-chips li {
+  display: inline-flex;
+  align-items: center;
+
+  font-family: "Courier Prime", monospace;
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+
+  color: var(--color-faint);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Simple separators between tags */
+
+.about-chips li + li::before {
+  content: "/";
+  color: var(--color-faint);
+  opacity: 0.55;
+  margin-right: 10px;
+}
+
+/* =========================================
+   INTERESTS
+========================================= */
+
+.about-interest-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-interest-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+
+  padding: var(--space-lg) 0;
+  border-top: 1px solid var(--about-line);
+}
+
+.about-interest-item:last-child {
+  border-bottom: 1px solid var(--about-line);
+}
+
+.about-interest-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: var(--space-sm);
+
+  font-family: "Courier Prime", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-ink);
+
+  text-decoration: underline;
+  text-decoration-color: var(--color-faint);
+  text-underline-offset: 4px;
+
+  transition:
+    color var(--dur-short) var(--ease-out),
+    text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+.about-interest-link:hover {
+  color: var(--about-accent);
+  text-decoration-color: var(--about-accent);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
 @media (max-width: 860px) {
-  .about-section {
+  .about-intro {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-lg);
+    gap: var(--space-xl);
+  }
+
+  .about-now {
+    padding-left: 0;
+    padding-top: var(--space-lg);
+    border-left: 0;
+    border-top: 1px solid var(--about-line);
+  }
+
+  .about-section {
+    gap: var(--space-xl);
   }
 }
 
-/* Mobile */
+/* =========================================
+   MOBILE
+========================================= */
+
 @media (max-width: 560px) {
+  .about-section {
+    gap: var(--space-lg);
+  }
+
   .about-headline {
-    font-size: clamp(32px, 9vw, 42px);
+    font-size: clamp(34px, 9vw, 44px);
   }
 
   .about-summary {
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+
+  .about-block-title {
+    font-size: 10px;
+    margin-bottom: var(--space-md);
+  }
+
+  .about-now-item {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .about-now-list dt {
+    font-size: 9.5px;
+  }
+
+  .about-now-list dd {
+    font-size: 11.5px;
+  }
+
+  .about-stats {
+    padding: var(--space-md) 0;
+  }
+
+  .about-stat {
+    padding: 0 var(--space-sm);
+    gap: 4px;
+  }
+
+  .about-stat strong {
+    font-size: 29px;
+  }
+
+  .about-stat span {
+    font-size: 9px;
+    letter-spacing: 0.025em;
+  }
+
+  .about-focus-item,
+  .about-interest-item {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: var(--space-sm);
+    padding: var(--space-md) 0;
+  }
+
+  .about-item-number {
+    font-size: 10px;
+  }
+
+  .about-focus-content h4,
+  .about-interest-content h4 {
     font-size: 13px;
   }
 
-  .about-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .about-focus-content p,
+  .about-interest-content p {
+    font-size: 11.5px;
+    line-height: 1.75;
   }
 
-  .about-now-list > div {
-    grid-template-columns: 82px minmax(0, 1fr);
+  .about-chips {
+    gap: 4px 7px;
+  }
+
+  .about-chips li {
+    font-size: 9.5px;
+  }
+
+  .about-chips li + li::before {
+    margin-right: 7px;
+  }
+
+  .about-interest-link {
+    font-size: 10px;
   }
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .about-card,
-  .about-tile {
-    transition: none;
-  }
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
-  .about-card:hover,
-  .about-tile:hover {
-    transform: none;
+@media (prefers-reduced-motion: reduce) {
+  .about-interest-link {
+    transition: none;
   }
 }
