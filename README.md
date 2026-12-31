@@ -2,8 +2,6 @@
 
 A personal developer portfolio built with React, TypeScript, and TanStack Start. It showcases my projects, technical skills, open-source contributions, experience, and learning journey as a Computer Engineering student.
 
-**Live Website:** [adarshpatil.runs-on.dev](https://adarshpatil.runs-on.dev/)
-
 ![alt text](image.png)
 
 ---
@@ -166,7 +164,7 @@ Computer Engineering Student | Full-Stack Development | AI/ML
 
 - GitHub: [@adarshpatil-07](https://github.com/adarshpatil-07)
 - LinkedIn: [Adarsh Patil](https://www.linkedin.com/in/adarsh-patil-bb0335375/)
-- Portfolio: [adarshpatil.runs-on.dev](https://adarshpatil.runs-on.dev/)
+
 
 ---
 
